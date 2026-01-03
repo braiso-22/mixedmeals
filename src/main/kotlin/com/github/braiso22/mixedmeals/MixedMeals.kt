@@ -6,7 +6,7 @@ import org.slf4j.LoggerFactory
 object MixedMeals : ModInitializer {
     private val logger = LoggerFactory.getLogger("mixedmeals")
 
-	override fun onInitialize() {
-		logger.info("Hello Fabric world!")
-	}
+    override fun onInitialize() {
+        logger.info("Hello Fabric world!")
+    }
 }
