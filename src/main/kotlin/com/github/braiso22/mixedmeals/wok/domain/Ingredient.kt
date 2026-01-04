@@ -6,5 +6,8 @@ data class Ingredient(
     val id: String,
     val nutrition: Int,
     val saturation: Float,
-    val effects: List<MagicEffect>
-)
+    val effects: List<MagicEffect>,
+    val tags: List<FoodTag>
+) {
+    fun containsTag(food: FoodTag): Boolean = tags.contains(food)
+}

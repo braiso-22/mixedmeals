@@ -1,24 +1,53 @@
 package wok.domain
 
+import com.github.braiso22.mixedmeals.wok.domain.Dish
+import com.github.braiso22.mixedmeals.wok.domain.DishType
+import com.github.braiso22.mixedmeals.wok.domain.FoodTag
 import com.github.braiso22.mixedmeals.wok.domain.Ingredient
 import com.github.braiso22.mixedmeals.wok.domain.Wok
+import com.github.braiso22.mixedmeals.wok.domain.effect.Amplifier
+import com.github.braiso22.mixedmeals.wok.domain.effect.Duration
+import com.github.braiso22.mixedmeals.wok.domain.effect.MagicEffect
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 
 class TestWok {
+
+    private fun ingredient(
+        id: String = "default-id",
+        nutrition: Int = 1,
+        saturation: Float = 1.75f,
+        effects: List<MagicEffect> = emptyList(),
+        tags: List<FoodTag> = emptyList()
+    ): Ingredient {
+        return Ingredient(
+            id = id,
+            nutrition = nutrition,
+            saturation = saturation,
+            effects = effects,
+            tags = tags
+        )
+    }
+
+    private fun magicEffect(
+        effectId: String = "regeneration",
+        duration: Int = 10,
+        amplifier: Int = 2,
+    ): MagicEffect {
+        return MagicEffect(
+            effectId = effectId,
+            duration = Duration(duration),
+            amplifier = Amplifier(amplifier),
+        )
+    }
+
     @Test
     fun `wok can only contain 9 items as maximum`() {
         // arrange
-        val ingredients = List(10) {
-            Ingredient(
-                id = "mattis",
-                nutrition = 2706,
-                saturation = 2.3f,
-                effects = listOf()
-            )
-        }
+        val ingredients = List(10) { ingredient() }
         // act - assert
         assertThrows<IllegalArgumentException> {
             Wok(ingredients)
@@ -27,14 +56,7 @@ class TestWok {
 
     @Test
     fun `wok with 0 items works fine`() {
-        val ingredients = List(0) {
-            Ingredient(
-                id = "mattis",
-                nutrition = 2706,
-                saturation = 2.3f,
-                effects = listOf()
-            )
-        }
+        val ingredients = List(0) { ingredient() }
         // act
         Wok(ingredients)
         // no assert
@@ -42,14 +64,7 @@ class TestWok {
 
     @Test
     fun `wok gives totalNutrition`() {
-        val ingredients = List(2) {
-            Ingredient(
-                id = "$it",
-                nutrition = 1,
-                saturation = 2.3f,
-                effects = listOf()
-            )
-        }
+        val ingredients = List(2) { ingredient(id = "$it") }
         // act
         val wok = Wok(ingredients)
         val result = wok.totalNutrition()
@@ -59,14 +74,7 @@ class TestWok {
 
     @Test
     fun `wok gives totalSaturation`() {
-        val ingredients = List(2) {
-            Ingredient(
-                id = "$it",
-                nutrition = 1,
-                saturation = 1.75f,
-                effects = listOf()
-            )
-        }
+        val ingredients = List(2) { ingredient(id = "$it") }
         // act
         val wok = Wok(ingredients)
         val result = wok.totalSaturation()
@@ -77,16 +85,14 @@ class TestWok {
     @Test
     fun `when duplicated potion doesn't contain different return false`() {
         val ingredients = List(2) {
-            Ingredient(
+            ingredient(
                 id = "$it",
-                nutrition = 1,
-                saturation = 1.75f,
                 effects = listOf(nightVisionEffect)
             )
         }
         // act
         val wok = Wok(ingredients)
-        val noDifferentPotions = !wok.containsDifferentPotions()
+        val noDifferentPotions = !wok.containsDifferentEffects()
 
         // no assert
         assertTrue(noDifferentPotions)
@@ -95,24 +101,181 @@ class TestWok {
     @Test
     fun `when two potions contain different return true`() {
         // arrange
-        val ingredient1 = Ingredient(
+        val ingredient1 = ingredient(
             id = "potion",
-            nutrition = 0,
-            saturation = 0.0f,
-            effects = listOf(nightVisionEffect)
+            effects = listOf(magicEffect("night_vision"))
         )
-        val ingredient2 = Ingredient(
+        val ingredient2 = ingredient(
             id = "potion",
-            nutrition = 0,
-            saturation = 0.0f,
-            effects = listOf(regenerationEffect)
+            effects = listOf(magicEffect("fire_resistance"))
         )
         val wok = Wok(listOf(ingredient1, ingredient2))
 
         // act
-        val containsDifferent = wok.containsDifferentPotions()
+        val containsDifferent = wok.containsDifferentEffects()
 
         // assert
         assertTrue(containsDifferent)
+    }
+
+    @Test
+    fun `cook returns null when wok is empty`() {
+        // Arrange (Preparar)
+        val wok = Wok(emptyList()) // Wok nuevo sin ingredientes
+
+        // Act (Actuar)
+        val result = wok.cook()
+
+        // Assert (Verificar)
+        assertNull(result)
+    }
+
+    @Test
+    fun `cook returns Garbage when wok contains conflicting effects`() {
+        // Arrange
+        val ingredient1 = ingredient(
+            id = "potion",
+            effects = listOf(magicEffect("a"))
+        )
+        val ingredient2 = ingredient(
+            id = "potion",
+            effects = listOf(magicEffect("b"))
+        )
+        val wok = Wok(listOf(ingredient1, ingredient2))
+
+        // Act
+        val result = wok.cook()
+
+        // Assert
+        assertEquals(Dish.GARBAGE, result)
+    }
+
+    @Test
+    fun `potion without food returns garbage`() {
+        val ingredients = List(2) {
+            ingredient(
+                id = "$it",
+                effects = listOf(magicEffect())
+            )
+        }
+        // act
+        val wok = Wok(ingredients)
+        val dish = wok.cook()
+
+        // no assert
+        assertEquals(DishType.GARBAGE, dish?.type)
+    }
+
+    @Test
+    fun `cook returns valid Dish with correct stats summing ingredients`() {
+        // Arrange
+        val ingredient1 = ingredient(
+            id = "steak",
+            nutrition = 10,
+            saturation = 5f,
+            tags = listOf(FoodTag.MEAT),
+        )
+        val ingredient2 = ingredient(
+            id = "bread",
+            nutrition = 6,
+            saturation = 2f,
+            tags = listOf(FoodTag.BREAD),
+        )
+        val ingredient3 = ingredient(
+            id = "potion",
+            nutrition = 0,
+            saturation = 0f,
+            effects = listOf(magicEffect())
+        )
+        val wok = Wok(listOf(ingredient1, ingredient2, ingredient3))
+
+        // Act
+        val result = wok.cook()
+
+        // Assert
+        requireNotNull(result)
+        assertEquals(16, result.totalNutrition)
+        assertEquals(7f, result.totalSaturation)
+        assertEquals(regenerationEffect.effectId, result.effect?.effectId)
+        assertEquals(DishType.SANDWICH, result.type)
+    }
+
+    @Test
+    fun `cook returns steak with sum of potions`() {
+        // Arrange
+        val ingredient1 = ingredient(
+            id = "steak",
+            nutrition = 10,
+            saturation = 5f,
+            tags = listOf(FoodTag.MEAT),
+        )
+
+        val effect1 = magicEffect(duration = 1, amplifier = 1)
+        val effect2 = magicEffect(duration = 2, amplifier = 2)
+        val effect3 = magicEffect(duration = 2, amplifier = 3)
+        val ingredient2 = ingredient(
+            id = "potion",
+            nutrition = 0,
+            saturation = 0f,
+            effects = listOf(effect1)
+        )
+        val ingredient3 = ingredient(
+            id = "potion",
+            nutrition = 0,
+            saturation = 0f,
+            effects = listOf(effect2)
+        )
+        val ingredient4 = ingredient(
+            id = "potion",
+            nutrition = 0,
+            saturation = 0f,
+            effects = listOf(effect3)
+        )
+        val wok = Wok(listOf(ingredient1, ingredient2, ingredient3, ingredient4))
+
+        // Act
+        val result = wok.cook()
+
+        // Assert
+        requireNotNull(result)
+        assertEquals(10, result.totalNutrition)
+        assertEquals(5f, result.totalSaturation)
+        assertEquals(regenerationEffect.effectId, result.effect?.effectId)
+        assertEquals(
+            effect2.duration.value + effect1.duration.value + effect3.duration.value,
+            result.effect?.duration?.value
+        )
+        assertEquals(effect3.amplifier.value + effect1.duration.value, result.effect?.amplifier?.value)
+        assertEquals(DishType.STEW, result.type)
+    }
+
+
+    @Test
+    fun `golden apple returns garbage`() {
+        // Arrange
+        val steak = ingredient(
+            id = "steak",
+            nutrition = 10,
+            saturation = 5f,
+            tags = listOf(FoodTag.MEAT),
+        )
+
+        val effect1 = magicEffect(duration = 1, amplifier = 1)
+        val effect2 = magicEffect(effectId = "fire_protection", duration = 2, amplifier = 2)
+        val gapple = ingredient(
+            id = "golden_apple",
+            nutrition = 10,
+            saturation = 10f,
+            effects = listOf(effect1, effect2)
+        )
+
+        val wok = Wok(listOf(steak, gapple))
+
+        // Act
+        val result = wok.cook()
+
+        // Assert
+        requireNotNull(result)
+        assertEquals(DishType.GARBAGE, result.type)
     }
 }
