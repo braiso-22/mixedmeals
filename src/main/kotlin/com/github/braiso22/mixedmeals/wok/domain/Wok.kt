@@ -65,7 +65,7 @@ value class Wok(
         }
     }
 
-    fun cook(): Dish? {
+    fun resolveDish(): Dish? {
         val dish = when {
             this.isEmpty() -> {
                 null

@@ -100,19 +100,19 @@ class TestWok {
     }
 
     @Test
-    fun `cook returns null when wok is empty`() {
+    fun `resolve dish returns null when wok is empty`() {
         // Arrange (Preparar)
         val wok = Wok(emptyList()) // Wok nuevo sin ingredientes
 
         // Act (Actuar)
-        val result = wok.cook()
+        val result = wok.resolveDish()
 
         // Assert (Verificar)
         assertNull(result)
     }
 
     @Test
-    fun `cook returns Garbage when wok contains conflicting effects`() {
+    fun `resolve dish returns Garbage when wok contains conflicting effects`() {
         // Arrange
         val ingredient1 = ingredient(
             id = "potion",
@@ -125,7 +125,7 @@ class TestWok {
         val wok = Wok(listOf(ingredient1, ingredient2))
 
         // Act
-        val result = wok.cook()
+        val result = wok.resolveDish()
 
         // Assert
         assertEquals(Dish.GARBAGE, result)
@@ -141,14 +141,14 @@ class TestWok {
         }
         // act
         val wok = Wok(ingredients)
-        val dish = wok.cook()
+        val dish = wok.resolveDish()
 
         // no assert
         assertEquals(DishType.GARBAGE, dish?.type)
     }
 
     @Test
-    fun `cook returns valid Dish with correct stats summing ingredients`() {
+    fun `resolve dish returns valid Dish with correct stats summing ingredients`() {
         // Arrange
         val ingredient1 = ingredient(
             id = "steak",
@@ -171,7 +171,7 @@ class TestWok {
         val wok = Wok(listOf(ingredient1, ingredient2, ingredient3))
 
         // Act
-        val result = wok.cook()
+        val result = wok.resolveDish()
 
         // Assert
         requireNotNull(result)
@@ -182,7 +182,7 @@ class TestWok {
     }
 
     @Test
-    fun `cook returns steak with sum of potions`() {
+    fun `resolve dish returns steak with sum of potions`() {
         // Arrange
         val ingredient1 = ingredient(
             id = "steak",
@@ -215,7 +215,7 @@ class TestWok {
         val wok = Wok(listOf(ingredient1, ingredient2, ingredient3, ingredient4))
 
         // Act
-        val result = wok.cook()
+        val result = wok.resolveDish()
 
         // Assert
         requireNotNull(result)
@@ -253,7 +253,7 @@ class TestWok {
         val wok = Wok(listOf(steak, gapple))
 
         // Act
-        val result = wok.cook()
+        val result = wok.resolveDish()
 
         // Assert
         requireNotNull(result)
@@ -261,12 +261,12 @@ class TestWok {
     }
 
     @Test
-    fun `cook retuns no effect with only food`() {
+    fun `resolve dish returns no effect with only food`() {
         val ing1 = ingredient()
         val ing2 = ingredient()
 
         val wok = Wok(listOf(ing2, ing1))
-        val result = wok.cook()
+        val result = wok.resolveDish()
 
         assertNull(result?.effect)
     }
@@ -277,7 +277,7 @@ class TestWok {
         val ing2 = ingredient(tags = listOf(FoodTag.FRUIT))
 
         val wok = Wok(listOf(ing2, ing1))
-        val result = wok.cook()
+        val result = wok.resolveDish()
 
         assertEquals(DishType.FRUIT_SALAD, result?.type)
     }
@@ -288,7 +288,7 @@ class TestWok {
         val ing2 = ingredient(tags = listOf(FoodTag.FRUIT))
 
         val wok = Wok(listOf(ing2, ing1))
-        val result = wok.cook()
+        val result = wok.resolveDish()
 
         assertEquals(DishType.SANDWICH, result?.type)
     }
@@ -299,7 +299,7 @@ class TestWok {
         val ing2 = ingredient(tags = listOf(FoodTag.FRUIT))
 
         val wok = Wok(listOf(ing2, ing1))
-        val result = wok.cook()
+        val result = wok.resolveDish()
 
         assertEquals(DishType.SALAD, result?.type)
     }
