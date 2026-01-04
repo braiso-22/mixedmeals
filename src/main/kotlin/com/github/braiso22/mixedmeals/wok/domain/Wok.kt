@@ -3,7 +3,6 @@ package com.github.braiso22.mixedmeals.wok.domain
 import com.github.braiso22.mixedmeals.wok.domain.effect.Amplifier
 import com.github.braiso22.mixedmeals.wok.domain.effect.Duration
 import com.github.braiso22.mixedmeals.wok.domain.effect.MagicEffect
-import kotlin.collections.map
 
 @JvmInline
 value class Wok(
@@ -15,30 +14,28 @@ value class Wok(
         }
     }
 
-    fun isEmpty() = ingredients.count() == 0
+    private fun isEmpty() = ingredients.isEmpty()
 
-    fun totalNutrition() = ingredients.sumOf { it.nutrition }
+    private fun totalNutrition() = ingredients.sumOf { it.nutrition }
 
-    fun totalSaturation() = ingredients.sumOf { it.saturation.toDouble() }.toFloat()
+    private fun totalSaturation() = ingredients.sumOf { it.saturation.toDouble() }.toFloat()
 
-    fun totalEffect(): MagicEffect? {
-        if (noEffects()) {
-            return null
-        }
-        if (containsDifferentEffects()) {
-            return null
-        }
-
+    private fun totalEffect(): MagicEffect? {
         val effects = ingredients.flatMap { it.effects }
-
+        if (effects.isEmpty()) {
+            return null
+        }
         val totalDurationValue = effects.sumOf { it.duration.value }
 
+        // coverage not 100% because we check for empty list before
         val minAmplifier = effects.minOf { it.amplifier.value }
         val maxAmplifier = effects.maxOf { it.amplifier.value }
 
+        // intended custom logic
         val amplifierValue = minAmplifier + maxAmplifier
 
         val resultEffect = MagicEffect(
+            // can only sum effects of same tipe so this is fine
             effectId = effects.first().effectId,
             duration = Duration(totalDurationValue),
             amplifier = Amplifier(amplifierValue)
@@ -46,19 +43,14 @@ value class Wok(
         return resultEffect
     }
 
-    private fun anyEffects() = ingredients.flatMap {
-        it.effects
-    }.count() > 0
-
-    private fun noEffects() = !anyEffects()
-
     fun containsDifferentEffects(): Boolean {
-        val uniqueEffectsCount = ingredients.flatMap {
+        val uniqueEffectsCount = ingredients.asSequence()
+            .flatMap {
             it.effects
         }.map {
             it.effectId
         }.distinct().count()
-        return uniqueEffectsCount > 0 && uniqueEffectsCount > 1
+        return uniqueEffectsCount > 1
     }
 
     fun containsOnlyPotions(): Boolean = ingredients.all { it.effects.isNotEmpty() }
@@ -79,6 +71,7 @@ value class Wok(
                 null
             }
 
+            // intended custom logic
             this.containsDifferentEffects() -> {
                 Dish.GARBAGE
             }

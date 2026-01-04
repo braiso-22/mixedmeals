@@ -62,32 +62,13 @@ class TestWok {
         // no assert
     }
 
-    @Test
-    fun `wok gives totalNutrition`() {
-        val ingredients = List(2) { ingredient(id = "$it") }
-        // act
-        val wok = Wok(ingredients)
-        val result = wok.totalNutrition()
-        // no assert
-        assertEquals(2, result)
-    }
-
-    @Test
-    fun `wok gives totalSaturation`() {
-        val ingredients = List(2) { ingredient(id = "$it") }
-        // act
-        val wok = Wok(ingredients)
-        val result = wok.totalSaturation()
-        // no assert
-        assertEquals(3.5f, result)
-    }
 
     @Test
     fun `when duplicated potion doesn't contain different return false`() {
         val ingredients = List(2) {
             ingredient(
                 id = "$it",
-                effects = listOf(nightVisionEffect)
+                effects = listOf(magicEffect())
             )
         }
         // act
@@ -196,7 +177,7 @@ class TestWok {
         requireNotNull(result)
         assertEquals(16, result.totalNutrition)
         assertEquals(7f, result.totalSaturation)
-        assertEquals(regenerationEffect.effectId, result.effect?.effectId)
+        assertEquals(magicEffect().effectId, result.effect?.effectId)
         assertEquals(DishType.SANDWICH, result.type)
     }
 
@@ -217,19 +198,19 @@ class TestWok {
             id = "potion",
             nutrition = 0,
             saturation = 0f,
-            effects = listOf(effect1)
+            effects = listOf(effect2)
         )
         val ingredient3 = ingredient(
             id = "potion",
             nutrition = 0,
             saturation = 0f,
-            effects = listOf(effect2)
+            effects = listOf(effect3)
         )
         val ingredient4 = ingredient(
             id = "potion",
             nutrition = 0,
             saturation = 0f,
-            effects = listOf(effect3)
+            effects = listOf(effect1)
         )
         val wok = Wok(listOf(ingredient1, ingredient2, ingredient3, ingredient4))
 
@@ -240,7 +221,7 @@ class TestWok {
         requireNotNull(result)
         assertEquals(10, result.totalNutrition)
         assertEquals(5f, result.totalSaturation)
-        assertEquals(regenerationEffect.effectId, result.effect?.effectId)
+        assertEquals(effect1.effectId, result.effect?.effectId)
         assertEquals(
             effect2.duration.value + effect1.duration.value + effect3.duration.value,
             result.effect?.duration?.value
@@ -277,5 +258,49 @@ class TestWok {
         // Assert
         requireNotNull(result)
         assertEquals(DishType.GARBAGE, result.type)
+    }
+
+    @Test
+    fun `cook retuns no effect with only food`() {
+        val ing1 = ingredient()
+        val ing2 = ingredient()
+
+        val wok = Wok(listOf(ing2, ing1))
+        val result = wok.cook()
+
+        assertNull(result?.effect)
+    }
+
+    @Test
+    fun `only fruit returns fruit salad`() {
+        val ing1 = ingredient(tags = listOf(FoodTag.FRUIT))
+        val ing2 = ingredient(tags = listOf(FoodTag.FRUIT))
+
+        val wok = Wok(listOf(ing2, ing1))
+        val result = wok.cook()
+
+        assertEquals(DishType.FRUIT_SALAD, result?.type)
+    }
+
+    @Test
+    fun `bread and fruit returns sandwich`() {
+        val ing1 = ingredient(tags = listOf(FoodTag.BREAD))
+        val ing2 = ingredient(tags = listOf(FoodTag.FRUIT))
+
+        val wok = Wok(listOf(ing2, ing1))
+        val result = wok.cook()
+
+        assertEquals(DishType.SANDWICH, result?.type)
+    }
+
+    @Test
+    fun `vegetable and fruit returns salad`() {
+        val ing1 = ingredient(tags = listOf(FoodTag.VEGETABLE))
+        val ing2 = ingredient(tags = listOf(FoodTag.FRUIT))
+
+        val wok = Wok(listOf(ing2, ing1))
+        val result = wok.cook()
+
+        assertEquals(DishType.SALAD, result?.type)
     }
 }
