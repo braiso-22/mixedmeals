@@ -1,16 +1,11 @@
 package wok.domain
 
-import com.github.braiso22.mixedmeals.wok.domain.Dish
-import com.github.braiso22.mixedmeals.wok.domain.DishType
-import com.github.braiso22.mixedmeals.wok.domain.FoodTag
-import com.github.braiso22.mixedmeals.wok.domain.Ingredient
-import com.github.braiso22.mixedmeals.wok.domain.Wok
+import com.github.braiso22.mixedmeals.wok.domain.*
 import com.github.braiso22.mixedmeals.wok.domain.effect.Amplifier
 import com.github.braiso22.mixedmeals.wok.domain.effect.Duration
 import com.github.braiso22.mixedmeals.wok.domain.effect.MagicEffect
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
-import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 
@@ -60,43 +55,6 @@ class TestWok {
         // act
         Wok(ingredients)
         // no assert
-    }
-
-
-    @Test
-    fun `when duplicated potion doesn't contain different return false`() {
-        val ingredients = List(2) {
-            ingredient(
-                id = "$it",
-                effects = listOf(magicEffect())
-            )
-        }
-        // act
-        val wok = Wok(ingredients)
-        val noDifferentPotions = !wok.containsDifferentEffects()
-
-        // no assert
-        assertTrue(noDifferentPotions)
-    }
-
-    @Test
-    fun `when two potions contain different return true`() {
-        // arrange
-        val ingredient1 = ingredient(
-            id = "potion",
-            effects = listOf(magicEffect("night_vision"))
-        )
-        val ingredient2 = ingredient(
-            id = "potion",
-            effects = listOf(magicEffect("fire_resistance"))
-        )
-        val wok = Wok(listOf(ingredient1, ingredient2))
-
-        // act
-        val containsDifferent = wok.containsDifferentEffects()
-
-        // assert
-        assertTrue(containsDifferent)
     }
 
     @Test

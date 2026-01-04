@@ -4,8 +4,7 @@ import com.github.braiso22.mixedmeals.wok.domain.effect.Amplifier
 import com.github.braiso22.mixedmeals.wok.domain.effect.Duration
 import com.github.braiso22.mixedmeals.wok.domain.effect.MagicEffect
 
-@JvmInline
-value class Wok(
+data class Wok(
     val ingredients: List<Ingredient>
 ) {
     init {
@@ -14,7 +13,7 @@ value class Wok(
         }
     }
 
-    private fun isEmpty() = ingredients.isEmpty()
+    private val isEmpty = ingredients.isEmpty()
 
     private fun totalNutrition() = ingredients.sumOf { it.nutrition }
 
@@ -43,19 +42,19 @@ value class Wok(
         return resultEffect
     }
 
-    fun containsDifferentEffects(): Boolean {
+    private fun containsDifferentEffects(): Boolean {
         val uniqueEffectsCount = ingredients.asSequence()
             .flatMap {
-            it.effects
-        }.map {
-            it.effectId
-        }.distinct().count()
+                it.effects
+            }.map {
+                it.effectId
+            }.distinct().count()
         return uniqueEffectsCount > 1
     }
 
-    fun containsOnlyPotions(): Boolean = ingredients.all { it.effects.isNotEmpty() }
+    private val containsOnlyPotions: Boolean = ingredients.all { it.effects.isNotEmpty() }
 
-    fun getDishType(): DishType {
+    private fun getDishType(): DishType {
         return when {
             ingredients.any { it.containsTag(FoodTag.BREAD) } -> DishType.SANDWICH
             ingredients.any { it.containsTag(FoodTag.MEAT) } -> DishType.STEW
@@ -67,7 +66,7 @@ value class Wok(
 
     fun resolveDish(): Dish? {
         val dish = when {
-            this.isEmpty() -> {
+            this.isEmpty -> {
                 null
             }
 
@@ -76,7 +75,7 @@ value class Wok(
                 Dish.GARBAGE
             }
 
-            this.containsOnlyPotions() -> {
+            this.containsOnlyPotions -> {
                 Dish.GARBAGE
             }
 
