@@ -1,5 +1,7 @@
 package com.github.braiso22.mixedmeals.wok.domain
 
+import kotlin.collections.map
+
 @JvmInline
 value class Wok(
     val ingredients: List<Ingredient>
@@ -14,5 +16,12 @@ value class Wok(
 
     fun totalSaturation() = ingredients.sumOf { it.saturation.toDouble() }.toFloat()
 
-    fun containsSeveralPotions() = ingredients.count { it.hasEffects } > 1
+    fun containsDifferentPotions(): Boolean {
+        val uniqueEffectsCount = ingredients.flatMap {
+            it.effects
+        }.map {
+            it.effectId
+        }.distinct().count()
+        return uniqueEffectsCount > 1
+    }
 }
