@@ -5,7 +5,10 @@ import com.github.braiso22.mixedmeals.wok.domain.effect.Amplifier
 import com.github.braiso22.mixedmeals.wok.domain.effect.Duration
 import com.github.braiso22.mixedmeals.wok.domain.effect.MagicEffect
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertThrows
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 
@@ -16,7 +19,7 @@ class TestWok {
         nutrition: Int = 1,
         saturation: Float = 1.75f,
         effects: List<MagicEffect> = emptyList(),
-        tags: List<FoodTag> = emptyList()
+        tags: List<IngredientTag> = emptyList()
     ): Ingredient {
         return Ingredient(
             id = id,
@@ -94,6 +97,7 @@ class TestWok {
         val ingredients = List(2) {
             ingredient(
                 id = "$it",
+                tags = listOf(IngredientTag.POTION),
                 effects = listOf(magicEffect())
             )
         }
@@ -112,13 +116,13 @@ class TestWok {
             id = "steak",
             nutrition = 10,
             saturation = 5f,
-            tags = listOf(FoodTag.MEAT),
+            tags = listOf(IngredientTag.MEAT),
         )
         val ingredient2 = ingredient(
             id = "bread",
             nutrition = 6,
             saturation = 2f,
-            tags = listOf(FoodTag.BREAD),
+            tags = listOf(IngredientTag.BREAD),
         )
         val ingredient3 = ingredient(
             id = "potion",
@@ -146,7 +150,7 @@ class TestWok {
             id = "steak",
             nutrition = 10,
             saturation = 5f,
-            tags = listOf(FoodTag.MEAT),
+            tags = listOf(IngredientTag.MEAT),
         )
 
         val effect1 = magicEffect(duration = 1, amplifier = 1)
@@ -196,7 +200,7 @@ class TestWok {
             id = "steak",
             nutrition = 10,
             saturation = 5f,
-            tags = listOf(FoodTag.MEAT),
+            tags = listOf(IngredientTag.MEAT),
         )
 
         val effect1 = magicEffect(duration = 1, amplifier = 1)
@@ -231,8 +235,8 @@ class TestWok {
 
     @Test
     fun `only fruit returns fruit salad`() {
-        val ing1 = ingredient(tags = listOf(FoodTag.FRUIT))
-        val ing2 = ingredient(tags = listOf(FoodTag.FRUIT))
+        val ing1 = ingredient(tags = listOf(IngredientTag.FRUIT))
+        val ing2 = ingredient(tags = listOf(IngredientTag.FRUIT))
 
         val wok = Wok(listOf(ing2, ing1))
         val result = wok.resolveDish()
@@ -242,8 +246,8 @@ class TestWok {
 
     @Test
     fun `bread and fruit returns sandwich`() {
-        val ing1 = ingredient(tags = listOf(FoodTag.BREAD))
-        val ing2 = ingredient(tags = listOf(FoodTag.FRUIT))
+        val ing1 = ingredient(tags = listOf(IngredientTag.BREAD))
+        val ing2 = ingredient(tags = listOf(IngredientTag.FRUIT))
 
         val wok = Wok(listOf(ing2, ing1))
         val result = wok.resolveDish()
@@ -253,12 +257,52 @@ class TestWok {
 
     @Test
     fun `vegetable and fruit returns salad`() {
-        val ing1 = ingredient(tags = listOf(FoodTag.VEGETABLE))
-        val ing2 = ingredient(tags = listOf(FoodTag.FRUIT))
+        val ing1 = ingredient(tags = listOf(IngredientTag.VEGETABLE))
+        val ing2 = ingredient(tags = listOf(IngredientTag.FRUIT))
 
         val wok = Wok(listOf(ing2, ing1))
         val result = wok.resolveDish()
 
         assertEquals(DishType.SALAD, result?.type)
+    }
+
+    @Test
+    fun `cook returns a cook result of failure when no ingredients`() {
+        val wok = Wok(emptyList())
+        val result = wok.cook()
+        assertTrue(result.isFailure)
+    }
+
+    @Test
+    fun `cook returns a cook result with updated values`() {
+        val wok = Wok(listOf(ingredient(), ingredient(tags = listOf(IngredientTag.POTION))))
+        val wokResult = wok.cook()
+        val resultValue = wokResult.getOrNull()
+        assertNotNull(resultValue)
+        requireNotNull(resultValue)
+        assertTrue(resultValue.isEmpty)
+        assertEquals(DishType.STEW, resultValue.outputDish?.type)
+        assertEquals(1, resultValue.outputBottles.value)
+    }
+
+    @Test
+    fun `Invalid wok fails`() {
+        assertThrows(IllegalArgumentException::class.java) {
+            Wok(emptyList(), outputBottles = OutPutBottles(-1))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            Wok(emptyList(), outputBottles = OutPutBottles(65))
+        }
+    }
+
+    @Test
+    fun `Cooking when slots empty returns failure result`() {
+        val wok = Wok(listOf(ingredient(tags = listOf(IngredientTag.POTION))), outputBottles = OutPutBottles(64))
+        val result = wok.cook()
+        assertNull(result.getOrNull())
+
+        val wok2 = Wok(listOf(ingredient()), outputDish = Dish.GARBAGE)
+        val result2 = wok2.cook()
+        assertNull(result2.getOrNull())
     }
 }

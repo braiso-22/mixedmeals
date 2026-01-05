@@ -5,19 +5,21 @@ import com.github.braiso22.mixedmeals.wok.domain.effect.Duration
 import com.github.braiso22.mixedmeals.wok.domain.effect.MagicEffect
 
 data class Wok(
-    val ingredients: List<Ingredient>
+    val ingredients: List<Ingredient>,
+    val outputDish: Dish? = null,
+    val outputBottles: OutPutBottles = OutPutBottles(0)
 ) {
     init {
-        require(ingredients.size <= 9) {
+        require(ingredients.size in 0..9) {
             "Wok can't handle more than 9 items"
         }
     }
 
-    private val isEmpty = ingredients.isEmpty()
+    val isEmpty = ingredients.isEmpty()
 
     private fun totalNutrition() = ingredients.sumOf { it.nutrition }
-
     private fun totalSaturation() = ingredients.sumOf { it.saturation.toDouble() }.toFloat()
+
 
     private fun totalEffect(): MagicEffect? {
         val effects = ingredients.flatMap { it.effects }
@@ -34,13 +36,16 @@ data class Wok(
         val amplifierValue = minAmplifier + maxAmplifier
 
         val resultEffect = MagicEffect(
-            // can only sum effects of same tipe so this is fine
+            // can only sum effects of same type so this is fine
             effectId = effects.first().effectId,
             duration = Duration(totalDurationValue),
             amplifier = Amplifier(amplifierValue)
         )
         return resultEffect
     }
+
+    private fun totalPotions(): Int = ingredients.count { it.containsTag(IngredientTag.POTION) }
+    private val containsOnlyPotions: Boolean = ingredients.size == totalPotions()
 
     private fun containsDifferentEffects(): Boolean {
         val uniqueEffectsCount = ingredients.asSequence()
@@ -52,14 +57,13 @@ data class Wok(
         return uniqueEffectsCount > 1
     }
 
-    private val containsOnlyPotions: Boolean = ingredients.all { it.effects.isNotEmpty() }
 
     private fun getDishType(): DishType {
         return when {
-            ingredients.any { it.containsTag(FoodTag.BREAD) } -> DishType.SANDWICH
-            ingredients.any { it.containsTag(FoodTag.MEAT) } -> DishType.STEW
-            ingredients.any { it.containsTag(FoodTag.VEGETABLE) } -> DishType.SALAD
-            ingredients.any { it.containsTag(FoodTag.FRUIT) } -> DishType.FRUIT_SALAD
+            ingredients.any { it.containsTag(IngredientTag.BREAD) } -> DishType.SANDWICH
+            ingredients.any { it.containsTag(IngredientTag.MEAT) } -> DishType.STEW
+            ingredients.any { it.containsTag(IngredientTag.VEGETABLE) } -> DishType.SALAD
+            ingredients.any { it.containsTag(IngredientTag.FRUIT) } -> DishType.FRUIT_SALAD
             else -> DishType.STEW
         }
     }
@@ -89,5 +93,28 @@ data class Wok(
             }
         }
         return dish
+    }
+
+    fun cook(): Result<Wok> {
+        if (this.outputDish != null) {
+            return Result.failure(IllegalStateException("Output dish not null"))
+        }
+
+        val dish = this.resolveDish()
+            ?: return Result.failure(IllegalStateException("No dish found"))
+
+        val outputBottles = try {
+            OutPutBottles(this.totalPotions() + this.outputBottles.value)
+        } catch (e: Exception) {
+            return Result.failure(e)
+        }
+
+        return Result.success(
+            Wok(
+                ingredients = emptyList(),
+                outputDish = dish,
+                outputBottles = outputBottles,
+            )
+        )
     }
 }

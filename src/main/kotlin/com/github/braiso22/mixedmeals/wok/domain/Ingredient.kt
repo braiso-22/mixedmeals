@@ -7,7 +7,7 @@ data class Ingredient(
     val nutrition: Int,
     val saturation: Float,
     val effects: List<MagicEffect>,
-    val tags: List<FoodTag>
+    val tags: List<IngredientTag>
 ) {
-    fun containsTag(food: FoodTag): Boolean = tags.contains(food)
+    fun containsTag(food: IngredientTag): Boolean = tags.contains(food)
 }
