@@ -33,7 +33,7 @@ data class Wok(
         val maxAmplifier = effects.maxOf { it.amplifier.value }
 
         // intended custom logic
-        val amplifierValue = minAmplifier + maxAmplifier
+        val amplifierValue = if (effects.size > 1) minAmplifier + maxAmplifier else maxAmplifier
 
         val resultEffect = MagicEffect(
             // can only sum effects of same type so this is fine

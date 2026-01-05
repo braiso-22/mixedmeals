@@ -140,6 +140,7 @@ class TestWok {
         assertEquals(16, result.totalNutrition)
         assertEquals(7f, result.totalSaturation)
         assertEquals(magicEffect().effectId, result.effect?.effectId)
+        assertEquals(magicEffect().amplifier.value, result.effect?.amplifier?.value)
         assertEquals(DishType.SANDWICH, result.type)
     }
 
