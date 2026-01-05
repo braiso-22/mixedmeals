@@ -5,7 +5,6 @@ import com.github.braiso22.mixedmeals.wok.domain.effect.Amplifier
 import com.github.braiso22.mixedmeals.wok.domain.effect.Duration
 import com.github.braiso22.mixedmeals.wok.domain.effect.MagicEffect
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -271,19 +270,19 @@ class TestWok {
     fun `cook returns a cook result of failure when no ingredients`() {
         val wok = Wok(emptyList())
         val result = wok.cook()
-        assertTrue(result.isFailure)
+        assertTrue(result is CookResult.NoDishFound)
     }
 
     @Test
     fun `cook returns a cook result with updated values`() {
         val wok = Wok(listOf(ingredient(), ingredient(tags = listOf(IngredientTag.POTION))))
         val wokResult = wok.cook()
-        val resultValue = wokResult.getOrNull()
-        assertNotNull(resultValue)
-        requireNotNull(resultValue)
-        assertTrue(resultValue.isEmpty)
-        assertEquals(DishType.STEW, resultValue.outputDish?.type)
-        assertEquals(1, resultValue.outputBottles.value)
+
+        assertTrue(wokResult is CookResult.Success)
+        val wok2 = (wokResult as CookResult.Success).wok
+        assertTrue(wok2.isEmpty)
+        assertEquals(DishType.STEW, wok2.outputDish?.type)
+        assertEquals(1, wok2.outputBottles.value)
     }
 
     @Test
@@ -300,10 +299,10 @@ class TestWok {
     fun `Cooking when slots empty returns failure result`() {
         val wok = Wok(listOf(ingredient(tags = listOf(IngredientTag.POTION))), outputBottles = OutPutBottles(64))
         val result = wok.cook()
-        assertNull(result.getOrNull())
+        assertTrue(result is CookResult.OutputNotEmpty)
 
         val wok2 = Wok(listOf(ingredient()), outputDish = Dish.GARBAGE)
         val result2 = wok2.cook()
-        assertNull(result2.getOrNull())
+        assertTrue(result2 is CookResult.OutputNotEmpty)
     }
 }

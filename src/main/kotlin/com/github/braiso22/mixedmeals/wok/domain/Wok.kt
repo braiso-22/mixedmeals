@@ -95,21 +95,21 @@ data class Wok(
         return dish
     }
 
-    fun cook(): Result<Wok> {
+    fun cook(): CookResult {
         if (this.outputDish != null) {
-            return Result.failure(IllegalStateException("Output dish not null"))
+            return CookResult.OutputNotEmpty
         }
 
         val dish = this.resolveDish()
-            ?: return Result.failure(IllegalStateException("No dish found"))
+            ?: return CookResult.NoDishFound
 
         val outputBottles = try {
             OutPutBottles(this.totalPotions() + this.outputBottles.value)
-        } catch (e: Exception) {
-            return Result.failure(e)
+        } catch (_: Exception) {
+            return CookResult.OutputNotEmpty
         }
 
-        return Result.success(
+        return CookResult.Success(
             Wok(
                 ingredients = emptyList(),
                 outputDish = dish,
