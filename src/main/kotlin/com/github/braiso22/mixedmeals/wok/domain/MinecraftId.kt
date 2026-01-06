@@ -1,10 +1,9 @@
-package com.github.braiso22.mixedmeals.wok.items
+package com.github.braiso22.mixedmeals.wok.domain
 
 import java.util.stream.IntStream
 
-
 @JvmInline
-value class ItemId(val value: String) : CharSequence by value {
+value class MinecraftId(val value: String) : CharSequence by value {
     override fun chars(): IntStream {
         return super.chars()
     }
@@ -19,9 +18,6 @@ value class ItemId(val value: String) : CharSequence by value {
             "id can only contain lowercase, underscore and numbers"
         }
     }
-    override fun toString(): String = value
-}
 
-enum class WokItem(val id: ItemId) {
-    WOK(ItemId("wok_item")),
+    override fun toString(): String = value
 }
