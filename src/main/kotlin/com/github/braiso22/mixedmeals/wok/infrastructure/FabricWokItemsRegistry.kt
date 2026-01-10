@@ -18,7 +18,7 @@ import net.minecraft.world.item.Item
 object FabricWokItemsRegistry : WokItemsRegistry {
 
     private val registeredItems: List<Item> by lazy {
-        wokItems.map { domainItem -> domainItem.toRegisteredItem() }
+        wokItems.map { entry -> entry.toRegisteredItem() }
     }
 
 
@@ -35,12 +35,15 @@ object FabricWokItemsRegistry : WokItemsRegistry {
 }
 
 private fun WokItem.toRegisteredItem(): Item {
+    val descriptor = this.descriptor
     val itemKey = ResourceKey.create(
         Registries.ITEM,
-        Identifier.fromNamespaceAndPath(MOD_ID, "${this.id}")
+        Identifier.fromNamespaceAndPath(MOD_ID, "${descriptor.id}")
     )
 
-    val properties = Item.Properties().setId(itemKey)
+    val properties = Item.Properties()
+        .setId(itemKey)
+        .stacksTo(descriptor.maxStackSize)
 
     val item = Item(properties)
 

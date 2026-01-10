@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour
 object FabricWokBlocksRegistry : WokBlocksRegistry {
 
     private val registeredBlocks: List<Block> by lazy {
-        wokBlocks.map { domainItem -> domainItem.toRegisteredBlock() }
+        wokBlocks.map { entry -> entry.toRegisteredBlock() }
     }
 
     override fun register() {
@@ -39,20 +39,29 @@ object FabricWokBlocksRegistry : WokBlocksRegistry {
 }
 
 private fun WokBlock.toRegisteredBlock(): Block {
+    val descriptor = this.descriptor
     val blockKey = ResourceKey.create(
         Registries.BLOCK,
-        Identifier.fromNamespaceAndPath(MOD_ID, "${this.id}")
+        Identifier.fromNamespaceAndPath(MOD_ID, "${descriptor.id}")
     )
 
-    val block = Block(BlockBehaviour.Properties.of().setId(blockKey))
+    var blockProperties = BlockBehaviour.Properties.of()
+        .destroyTime(descriptor.hardness)
+        .explosionResistance(descriptor.resistance)
+    
+    if (descriptor.requiresTool) {
+        blockProperties = blockProperties.requiresCorrectToolForDrops()
+    }
+
+    val block = Block(blockProperties.setId(blockKey))
 
     val itemKey = ResourceKey.create(
         Registries.ITEM,
-        Identifier.fromNamespaceAndPath(MOD_ID, "${this.id}")
+        Identifier.fromNamespaceAndPath(MOD_ID, "${descriptor.id}")
     )
 
-    val properties = Item.Properties().setId(itemKey).useBlockDescriptionPrefix()
-    val blockItem = BlockItem(block, properties)
+    val itemProperties = Item.Properties().setId(itemKey).useBlockDescriptionPrefix()
+    val blockItem = BlockItem(block, itemProperties)
     Registry.register(BuiltInRegistries.ITEM, itemKey, blockItem)
 
     return Registry.register(BuiltInRegistries.BLOCK, blockKey, block)
