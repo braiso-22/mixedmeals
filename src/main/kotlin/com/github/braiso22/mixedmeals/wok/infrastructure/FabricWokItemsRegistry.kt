@@ -2,7 +2,8 @@ package com.github.braiso22.mixedmeals.wok.infrastructure
 
 import com.github.braiso22.mixedmeals.MOD_ID
 import com.github.braiso22.mixedmeals.wok.application.WokItemsRegistry
-import com.github.braiso22.mixedmeals.wok.domain.items.WokItem
+import com.github.braiso22.mixedmeals.wok.domain.items.ItemDescriptor
+import com.github.braiso22.mixedmeals.wok.domain.items.WokItems
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.ModifyEntries
@@ -14,12 +15,18 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.world.item.CreativeModeTabs
 import net.minecraft.world.item.Item
 
-
 object FabricWokItemsRegistry : WokItemsRegistry {
 
-    private val registeredItems: List<Item> by lazy {
-        wokItems.map { entry -> entry.toRegisteredItem() }
-    }
+    lateinit var GARBAGE: Item
+        private set
+    lateinit var SANDWICH: Item
+        private set
+    lateinit var STEW: Item
+        private set
+    lateinit var SALAD: Item
+        private set
+    lateinit var FRUIT_SALAD: Item
+        private set
 
 
     fun initialize() {
@@ -27,23 +34,30 @@ object FabricWokItemsRegistry : WokItemsRegistry {
     }
 
     override fun register() {
-        registeredItems.forEach { item ->
+        GARBAGE = WokItems.GARBAGE.register()
+        SANDWICH = WokItems.SANDWICH.register()
+        STEW = WokItems.STEW.register()
+        SALAD = WokItems.SALAD.register()
+        FRUIT_SALAD = WokItems.FRUIT_SALAD.register()
+
+        val items = listOf(GARBAGE, SANDWICH, STEW, SALAD, FRUIT_SALAD)
+
+        items.forEach { item ->
             ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS)
                 .register(ModifyEntries { itemGroup: FabricItemGroupEntries? -> itemGroup?.accept(item) })
         }
     }
 }
 
-private fun WokItem.toRegisteredItem(): Item {
-    val descriptor = this.descriptor
+private fun ItemDescriptor.register(): Item {
     val itemKey = ResourceKey.create(
         Registries.ITEM,
-        Identifier.fromNamespaceAndPath(MOD_ID, "${descriptor.id}")
+        Identifier.fromNamespaceAndPath(MOD_ID, "${this.id}")
     )
 
     val properties = Item.Properties()
         .setId(itemKey)
-        .stacksTo(descriptor.maxStackSize)
+        .stacksTo(this.maxStackSize)
 
     val item = Item(properties)
 

@@ -8,10 +8,10 @@ import net.minecraft.data.recipes.RecipeCategory
 import net.minecraft.data.recipes.RecipeOutput
 import net.minecraft.data.recipes.RecipeProvider
 import net.minecraft.tags.ItemTags
+import net.minecraft.tags.TagKey
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import java.util.concurrent.CompletableFuture
-
 
 class FabricWokRecipiesProvider(
     output: FabricDataOutput,
@@ -25,13 +25,22 @@ class FabricWokRecipiesProvider(
             override fun buildRecipes() {
                 val itemLookup = registries.lookupOrThrow<Item>(Registries.ITEM)
 
-                shaped(RecipeCategory.MISC, Items.CRAFTING_TABLE, 4)
-                    .pattern("ll")
-                    .pattern("ll")
-                    .define('l', ItemTags.LOGS) // 'l' means "any log"
-                    .group("multi_bench") // Put it in a group called "multi_bench" - groups are shown in one slot in the recipe book
-                    .unlockedBy(getHasName(Items.CRAFTING_TABLE), has(Items.CRAFTING_TABLE))
-                    .save(output)
+                val cauldron = Items.CAULDRON
+                val chains = ItemTags.CHAINS
+                provideWok(cauldron, chains, Items.CAMPFIRE)
+                provideWok(cauldron, chains, Items.SOUL_CAMPFIRE)
+            }
+
+            private fun provideWok(cauldron: Item, chains: TagKey<Item>, campFire: Item) {
+                shaped(RecipeCategory.FOOD, FabricWokBlocksRegistry.WOK)
+                    .pattern(" c ")
+                    .pattern("i i")
+                    .pattern(" f ")
+                    .define('f', campFire)
+                    .define('c', cauldron)
+                    .define('i', chains)
+                    .unlockedBy(getHasName(campFire), has(campFire))
+                    .save(output, "${FabricWokBlocksRegistry.WOK.descriptionId}${campFire.descriptionId}")
             }
         }
     }

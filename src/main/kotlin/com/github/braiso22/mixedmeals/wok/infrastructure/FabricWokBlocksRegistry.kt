@@ -2,7 +2,8 @@ package com.github.braiso22.mixedmeals.wok.infrastructure
 
 import com.github.braiso22.mixedmeals.MOD_ID
 import com.github.braiso22.mixedmeals.wok.application.WokBlocksRegistry
-import com.github.braiso22.mixedmeals.wok.domain.blocks.WokBlock
+import com.github.braiso22.mixedmeals.wok.domain.blocks.BlockDescriptor
+import com.github.braiso22.mixedmeals.wok.domain.blocks.WokBlocks
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.ModifyEntries
@@ -19,17 +20,16 @@ import net.minecraft.world.level.block.state.BlockBehaviour
 
 object FabricWokBlocksRegistry : WokBlocksRegistry {
 
-    private val registeredBlocks: List<Block> by lazy {
-        wokBlocks.map { entry -> entry.toRegisteredBlock() }
-    }
+    lateinit var WOK: Block
+        private set
 
     override fun register() {
-        registeredBlocks.forEach { block ->
-            ItemGroupEvents.modifyEntriesEvent(FUNCTIONAL_BLOCKS)
-                .register(ModifyEntries { itemGroup: FabricItemGroupEntries? ->
-                    itemGroup?.accept(block)
-                })
-        }
+        WOK = WokBlocks.WOK.register()
+        
+        ItemGroupEvents.modifyEntriesEvent(FUNCTIONAL_BLOCKS)
+            .register(ModifyEntries { itemGroup: FabricItemGroupEntries? ->
+                itemGroup?.accept(WOK)
+            })
     }
 
     fun initialize() {
@@ -38,18 +38,17 @@ object FabricWokBlocksRegistry : WokBlocksRegistry {
 
 }
 
-private fun WokBlock.toRegisteredBlock(): Block {
-    val descriptor = this.descriptor
+private fun BlockDescriptor.register(): Block {
     val blockKey = ResourceKey.create(
         Registries.BLOCK,
-        Identifier.fromNamespaceAndPath(MOD_ID, "${descriptor.id}")
+        Identifier.fromNamespaceAndPath(MOD_ID, "${this.id}")
     )
 
     var blockProperties = BlockBehaviour.Properties.of()
-        .destroyTime(descriptor.hardness)
-        .explosionResistance(descriptor.resistance)
+        .destroyTime(this.hardness)
+        .explosionResistance(this.resistance)
     
-    if (descriptor.requiresTool) {
+    if (this.requiresTool) {
         blockProperties = blockProperties.requiresCorrectToolForDrops()
     }
 
@@ -57,7 +56,7 @@ private fun WokBlock.toRegisteredBlock(): Block {
 
     val itemKey = ResourceKey.create(
         Registries.ITEM,
-        Identifier.fromNamespaceAndPath(MOD_ID, "${descriptor.id}")
+        Identifier.fromNamespaceAndPath(MOD_ID, "${this.id}")
     )
 
     val itemProperties = Item.Properties().setId(itemKey).useBlockDescriptionPrefix()
