@@ -28,7 +28,6 @@ object FabricWokItemsRegistry : WokItemsRegistry {
     lateinit var FRUIT_SALAD: Item
         private set
 
-
     fun initialize() {
         register()
     }
