@@ -23,7 +23,7 @@ class FabricWokRecipiesProvider(
     ): RecipeProvider {
         return object : RecipeProvider(registryLookup, exporter) {
             override fun buildRecipes() {
-                val itemLookup = registries.lookupOrThrow<Item>(Registries.ITEM)
+                registries.lookupOrThrow<Item>(Registries.ITEM)
 
                 val cauldron = Items.CAULDRON
                 val chains = ItemTags.CHAINS
