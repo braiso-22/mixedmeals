@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mixedmeals:block.mixedmeals.wok_blockblock.minecraft.campfire"
+        "recipe": "mixedmeals:block.mixedmeals.wokblock.minecraft.campfire"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "mixedmeals:block.mixedmeals.wok_blockblock.minecraft.campfire"
+      "mixedmeals:block.mixedmeals.wokblock.minecraft.campfire"
     ]
   }
 }

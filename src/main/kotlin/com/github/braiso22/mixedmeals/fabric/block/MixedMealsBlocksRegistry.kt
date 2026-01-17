@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour
 object MixedMealsBlocksRegistry {
 
     val WOK: Block = register(
-        name = "wok_block",
+        name = "wok",
         blockFactory = ::WokBlock,
         settings = BlockBehaviour.Properties.of()
     )
