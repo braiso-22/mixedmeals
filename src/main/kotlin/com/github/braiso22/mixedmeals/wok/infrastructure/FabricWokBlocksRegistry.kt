@@ -1,7 +1,6 @@
 package com.github.braiso22.mixedmeals.wok.infrastructure
 
 import com.github.braiso22.mixedmeals.MOD_ID
-import com.github.braiso22.mixedmeals.wok.application.WokBlocksRegistry
 import com.github.braiso22.mixedmeals.wok.domain.blocks.BlockDescriptor
 import com.github.braiso22.mixedmeals.wok.domain.blocks.WokBlocks
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries
@@ -18,14 +17,14 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockBehaviour
 
-object FabricWokBlocksRegistry : WokBlocksRegistry {
+object FabricWokBlocksRegistry {
 
     lateinit var WOK: Block
         private set
 
-    override fun register() {
+    fun register() {
         WOK = WokBlocks.WOK.register()
-        
+
         ItemGroupEvents.modifyEntriesEvent(FUNCTIONAL_BLOCKS)
             .register(ModifyEntries { itemGroup: FabricItemGroupEntries? ->
                 itemGroup?.accept(WOK)
@@ -47,7 +46,7 @@ private fun BlockDescriptor.register(): Block {
     var blockProperties = BlockBehaviour.Properties.of()
         .destroyTime(this.hardness)
         .explosionResistance(this.resistance)
-    
+
     if (this.requiresTool) {
         blockProperties = blockProperties.requiresCorrectToolForDrops()
     }

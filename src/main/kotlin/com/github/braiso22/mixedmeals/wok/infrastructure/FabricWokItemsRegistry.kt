@@ -1,7 +1,6 @@
 package com.github.braiso22.mixedmeals.wok.infrastructure
 
 import com.github.braiso22.mixedmeals.MOD_ID
-import com.github.braiso22.mixedmeals.wok.application.WokItemsRegistry
 import com.github.braiso22.mixedmeals.wok.domain.items.ItemDescriptor
 import com.github.braiso22.mixedmeals.wok.domain.items.WokItems
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries
@@ -16,7 +15,7 @@ import net.minecraft.world.food.FoodProperties
 import net.minecraft.world.item.CreativeModeTabs
 import net.minecraft.world.item.Item
 
-object FabricWokItemsRegistry : WokItemsRegistry {
+object FabricWokItemsRegistry {
 
     lateinit var GARBAGE: Item
         private set
@@ -33,7 +32,7 @@ object FabricWokItemsRegistry : WokItemsRegistry {
         register()
     }
 
-    override fun register() {
+    fun register() {
         GARBAGE = WokItems.GARBAGE.register()
         SANDWICH = WokItems.SANDWICH.register()
         STEW = WokItems.STEW.register()

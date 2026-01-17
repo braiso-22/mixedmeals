@@ -13,7 +13,7 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import java.util.concurrent.CompletableFuture
 
-class FabricWokRecipiesProvider(
+class FabricWokRecipesProvider(
     output: FabricDataOutput,
     registriesFuture: CompletableFuture<HolderLookup.Provider>
 ) : FabricRecipeProvider(output, registriesFuture) {
