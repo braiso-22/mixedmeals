@@ -1,13 +1,15 @@
 package wok.domain
-
-import com.github.braiso22.mixedmeals.wok.domain.*
-import com.github.braiso22.mixedmeals.wok.domain.effect.Amplifier
-import com.github.braiso22.mixedmeals.wok.domain.effect.Duration
-import com.github.braiso22.mixedmeals.wok.domain.effect.MagicEffect
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertNull
-import org.junit.jupiter.api.Assertions.assertThrows
-import org.junit.jupiter.api.Assertions.assertTrue
+import com.github.braiso22.mixedmeals.domain.CookResult
+import com.github.braiso22.mixedmeals.domain.Dish
+import com.github.braiso22.mixedmeals.domain.DishType
+import com.github.braiso22.mixedmeals.domain.Ingredient
+import com.github.braiso22.mixedmeals.domain.IngredientTag
+import com.github.braiso22.mixedmeals.domain.OutPutBottles
+import com.github.braiso22.mixedmeals.domain.Wok
+import com.github.braiso22.mixedmeals.domain.effect.Amplifier
+import com.github.braiso22.mixedmeals.domain.effect.Duration
+import com.github.braiso22.mixedmeals.domain.effect.MagicEffect
+import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 

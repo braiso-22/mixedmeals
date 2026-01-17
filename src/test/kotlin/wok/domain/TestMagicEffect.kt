@@ -1,8 +1,8 @@
 package wok.domain
 
-import com.github.braiso22.mixedmeals.wok.domain.effect.Amplifier
-import com.github.braiso22.mixedmeals.wok.domain.effect.Duration
-import com.github.braiso22.mixedmeals.wok.domain.effect.MagicEffect
+import com.github.braiso22.mixedmeals.domain.effect.Amplifier
+import com.github.braiso22.mixedmeals.domain.effect.Duration
+import com.github.braiso22.mixedmeals.domain.effect.MagicEffect
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 
