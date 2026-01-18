@@ -37,13 +37,21 @@ class WokMenu(
         // --- Layout Configuration ---
         // Input Slots (3x3 Grid) - Indices 0 to 8
         // Starting at x=30, y=17 (Adjust x/y to match your texture)
-        val inputStartX = 30
+        val inputStartX = 35
         val inputStartY = 17
-        for (row in 0..2) {
-            for (col in 0..2) {
-                this.addSlot(Slot(container, col + row * 3, inputStartX + col * 18, inputStartY + row * 18))
-            }
+
+        val slots = (0..8).map { i ->
+            val row = i / 3 // División entera para obtener la fila (0, 1, 2)
+            val col = i % 3 // Módulo para obtener la columna (0, 1, 2)
+            Slot(
+                container,
+                i, // El índice es directo 'i', no hace falta 'col + row * 3'
+                inputStartX + col * 18,
+                inputStartY + row * 18
+            )
         }
+        slots.forEach { this.addSlot(it) }
+
 
         // Output Slots (2 Slots) - Indices 9 and 10
         // Placed to the right of the grid
@@ -82,7 +90,7 @@ class WokMenu(
             return ItemStack.EMPTY
 
         val slotStack = slot.item
-        val itemStack =  slotStack.copy()
+        val itemStack = slotStack.copy()
 
         // Slot Indices:
         // 0-8: Inputs
@@ -128,9 +136,16 @@ class WokMenu(
 
     // --- Boilerplate for Player Inventory Layout ---
     private fun addPlayerInventory(playerInventory: Inventory) {
-        for (i in 0..2) {
-            for (j in 0..8) {
-                this.addSlot(Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18))
+        for (row in 0..2) {
+            for (column in 0..8) {
+                this.addSlot(
+                    Slot(
+                        playerInventory,
+                        column + row * 9 + 9,
+                        8 + column * 18,
+                        80 + row * 18
+                    )
+                )
             }
         }
     }
@@ -152,11 +167,15 @@ object ModMenus {
     val WOK_MENU = register()
 
     private fun register(): MenuType<WokMenu> {
-        val id = Identifier.fromNamespaceAndPath(MOD_ID, "wok_menu")
+        val id = Identifier.fromNamespaceAndPath(MOD_ID, "wok_gui")
         return Registry.register(
             BuiltInRegistries.MENU,
             id,
             MenuType(::WokMenu, FeatureFlags.VANILLA_SET)
         )
+    }
+
+    fun initialize(log: (String) -> Unit) {
+        log("Registering menus for $MOD_ID")
     }
 }

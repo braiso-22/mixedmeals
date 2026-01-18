@@ -8,6 +8,12 @@ import net.minecraft.world.level.block.RenderShape
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.state.BlockState
 
+import net.minecraft.world.InteractionResult
+import net.minecraft.world.MenuProvider
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.level.Level
+import net.minecraft.world.phys.BlockHitResult
+
 class WokBlock(properties: Properties) : BaseEntityBlock(
     properties
 ) {
@@ -17,7 +23,24 @@ class WokBlock(properties: Properties) : BaseEntityBlock(
         blockPos: BlockPos,
         blockState: BlockState
     ): BlockEntity = WokBlockEntity(blockPos, blockState)
+
     override fun getRenderShape(state: BlockState): RenderShape {
         return RenderShape.MODEL
+    }
+
+    override fun useWithoutItem(
+        state: BlockState,
+        level: Level,
+        pos: BlockPos,
+        player: Player,
+        hit: BlockHitResult
+    ): InteractionResult {
+        if (!level.isClientSide) {
+            val blockEntity = level.getBlockEntity(pos)
+            if (blockEntity is MenuProvider) {
+                player.openMenu(blockEntity)
+            }
+        }
+        return InteractionResult.SUCCESS
     }
 }
