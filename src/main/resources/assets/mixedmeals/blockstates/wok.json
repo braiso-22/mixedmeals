@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "mixedmeals:wok"
+      "model": "mixedmeals:block/wok"
     }
   }
 }

@@ -21,7 +21,7 @@ object MixedMealsBlocksRegistry {
     val WOK: Block = register(
         name = "wok",
         blockFactory = ::WokBlock,
-        settings = BlockBehaviour.Properties.of()
+        settings = BlockBehaviour.Properties.of().noOcclusion()
     )
 
     fun initialize(log: (String) -> Unit) {
