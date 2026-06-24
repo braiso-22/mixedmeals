@@ -9,8 +9,10 @@ import com.github.braiso22.mixedmeals.domain.effect.Duration
 import com.github.braiso22.mixedmeals.domain.effect.MagicEffect
 import com.github.braiso22.mixedmeals.fabric.MixedMealsItemsRegistry
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags
+import net.minecraft.ChatFormatting
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.effect.MobEffectInstance
@@ -19,6 +21,7 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.ItemUseAnimation
 import net.minecraft.world.item.component.Consumable
+import net.minecraft.world.item.component.ItemLore
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect
 
 /**
@@ -83,15 +86,29 @@ object DishItemFactory {
         DishType.GARBAGE -> MixedMealsItemsRegistry.GARBAGE
     }
 
-    fun create(dish: Dish): ItemStack {
+    fun create(dish: Dish, lore: List<Component> = emptyList()): ItemStack {
         val stack = ItemStack(itemFor(dish.type))
         stack.set(DataComponents.FOOD, FoodProperties(dish.totalNutrition, dish.totalSaturation, false))
+        if (lore.isNotEmpty()) stack.set(DataComponents.LORE, ItemLore(lore))
         dish.effect?.let { effect -> applyEffect(stack, effect) }
         return stack
     }
 
+    /** Purple tooltip line describing the effect the dish grants, e.g. "Regeneration 2 (1:30)". */
+    fun effectLore(effect: MagicEffect): Component? {
+        val holder = BuiltInRegistries.MOB_EFFECT.get(Identifier.parse(effect.effectId)).orElse(null) ?: return null
+        val seconds = effect.duration.value / 20
+        val time = "%d:%02d".format(seconds / 60, seconds % 60)
+        val line = Component.empty().append(holder.value().displayName)
+        if (effect.amplifier.value > 1) line.append(Component.literal(" ${effect.amplifier.value}"))
+        line.append(Component.literal(" ($time)"))
+        return line.withStyle(ChatFormatting.DARK_PURPLE)
+    }
+
     private fun applyEffect(stack: ItemStack, effect: MagicEffect) {
         val holder = BuiltInRegistries.MOB_EFFECT.get(Identifier.parse(effect.effectId)).orElse(null) ?: return
+        // Give the dish the enchantment glint so effect-bearing meals stand out, like an enchanted item.
+        stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
         val instance = MobEffectInstance(
             holder,
             effect.duration.value,
