@@ -1,0 +1,36 @@
+# Build the mod and publish a GitHub Release whenever a version tag is pushed.
+# Trigger it with:  git tag v1.0.0 && git push origin v1.0.0
+
+name: release
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write # required so the action can create the release and upload assets
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v4
+      - name: setup jdk
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: build
+        run: ./gradlew build
+      - name: publish github release
+        uses: softprops/action-gh-release@v2
+        with:
+          # Attaches BOTH jars (the mod and the sources jar) to the release.
+          # To publish only the mod jar, replace the glob with the explicit
+          # name, e.g.  build/libs/mixedmeals-${{ github.ref_name }}.jar
+          # (drop the leading "v" from the tag if your jar isn't named with it).
+          files: |
+            build/libs/mixedmeals-*.jar
