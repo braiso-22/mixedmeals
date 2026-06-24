@@ -2,16 +2,13 @@ package com.github.braiso22.mixedmeals.fabric
 
 import com.github.braiso22.mixedmeals.domain.items.ItemDescriptor
 import com.github.braiso22.mixedmeals.domain.items.WokItems
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.ModifyEntries
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.Identifier
 import net.minecraft.resources.ResourceKey
 import net.minecraft.world.food.FoodProperties
-import net.minecraft.world.item.CreativeModeTabs
 import net.minecraft.world.item.Item
 
 object MixedMealsItemsRegistry {
@@ -41,10 +38,12 @@ object MixedMealsItemsRegistry {
 
         val items = listOf(GARBAGE, SANDWICH, STEW, SALAD, FRUIT_SALAD)
 
-        items.forEach { item ->
-            ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS)
-                .register(ModifyEntries { itemGroup: FabricItemGroupEntries? -> itemGroup?.accept(item) })
-        }
+        val ingredients = ResourceKey.create(
+            Registries.CREATIVE_MODE_TAB,
+            Identifier.withDefaultNamespace("ingredients")
+        )
+        CreativeModeTabEvents.modifyOutputEvent(ingredients)
+            .register { output -> items.forEach { output.accept(it) } }
     }
 }
 

@@ -1,7 +1,7 @@
 package com.github.braiso22.mixedmeals.fabric.screen
 
 import com.github.braiso22.mixedmeals.fabric.MOD_ID
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
@@ -21,7 +21,7 @@ class WokScreen(
         titleLabelX = (imageWidth - font.width(title)) / 2
     }
 
-    override fun renderBg(context: GuiGraphics, delta: Float, mouseX: Int, mouseY: Int) {
+    override fun extractBackground(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
         val x = (width - imageWidth) / 2
         val y = (height - imageHeight) / 2
 
@@ -37,7 +37,7 @@ class WokScreen(
         renderProgressArrow(context, x, y)
     }
 
-    private fun renderProgressArrow(context: GuiGraphics, x: Int, y: Int) {
+    private fun renderProgressArrow(context: GuiGraphicsExtractor, x: Int, y: Int) {
         if (menu.progress > 0) {
             val progressWidth = menu.getScaledProgress(24)
             context.blit(
@@ -48,11 +48,5 @@ class WokScreen(
                 256.toFloat(), 256.toFloat()
             )
         }
-    }
-
-    override fun render(context: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
-        renderBackground(context, mouseX, mouseY, delta)
-        super.render(context, mouseX, mouseY, delta)
-        renderTooltip(context, mouseX, mouseY)
     }
 }

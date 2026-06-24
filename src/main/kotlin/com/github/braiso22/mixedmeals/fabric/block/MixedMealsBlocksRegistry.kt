@@ -2,15 +2,14 @@ package com.github.braiso22.mixedmeals.fabric.block
 
 import com.github.braiso22.mixedmeals.fabric.MOD_ID
 import com.github.braiso22.mixedmeals.fabric.block.custom.WokBlock
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTabOutput
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.Identifier
 import net.minecraft.resources.ResourceKey
 import net.minecraft.world.item.BlockItem
-import net.minecraft.world.item.CreativeModeTabs.FUNCTIONAL_BLOCKS
 import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockBehaviour
@@ -25,9 +24,13 @@ object MixedMealsBlocksRegistry {
 
     fun initialize(log: (String) -> Unit) {
         log("Loading mixed meals blocks")
-        ItemGroupEvents.modifyEntriesEvent(FUNCTIONAL_BLOCKS)
-            .register { itemGroup: FabricItemGroupEntries ->
-                itemGroup.accept(WOK)
+        val functionalBlocks = ResourceKey.create(
+            Registries.CREATIVE_MODE_TAB,
+            Identifier.withDefaultNamespace("functional_blocks")
+        )
+        CreativeModeTabEvents.modifyOutputEvent(functionalBlocks)
+            .register { output: FabricCreativeModeTabOutput ->
+                output.accept(WOK)
             }
     }
 
@@ -55,6 +58,6 @@ object MixedMealsBlocksRegistry {
         val blockItem = BlockItem(block, Item.Properties().setId(itemKey).useBlockDescriptionPrefix())
         Registry.register<Item, BlockItem>(BuiltInRegistries.ITEM, itemKey, blockItem)
 
-        return Registry.register<Block, Block>(BuiltInRegistries.BLOCK, blockKey, block)!!
+        return Registry.register<Block, Block>(BuiltInRegistries.BLOCK, blockKey, block)
     }
 }
