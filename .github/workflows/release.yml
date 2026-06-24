@@ -25,12 +25,17 @@ jobs:
         run: chmod +x ./gradlew
       - name: build
         run: ./gradlew build
+      - name: resolve version
+        id: version
+        # Strip the leading "v" from the tag, e.g. v0.1.0 -> 0.1.0
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
       - name: publish github release
         uses: softprops/action-gh-release@v2
         with:
+          # Release notes come from the matching per-version changelog file.
+          body_path: changelogs/${{ steps.version.outputs.version }}.md
           # Attaches BOTH jars (the mod and the sources jar) to the release.
           # To publish only the mod jar, replace the glob with the explicit
-          # name, e.g.  build/libs/mixedmeals-${{ github.ref_name }}.jar
-          # (drop the leading "v" from the tag if your jar isn't named with it).
+          # name, e.g.  build/libs/mixedmeals-${{ steps.version.outputs.version }}.jar
           files: |
             build/libs/mixedmeals-*.jar
