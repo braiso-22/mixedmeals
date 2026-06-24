@@ -67,9 +67,22 @@ class WokBlockEntity(
         ContainerHelper.saveAllItems(valueOutput, list)
     }
 
-    /** Whether the resolved [dish] (and any returned bottles) fit into the output slots. */
+    /**
+     * Whether the resolved [dish] (and any returned bottles) fit into the output slots.
+     * The dish slot accepts the result if it is empty, or already holds the same dish type
+     * with identical data components and room to grow, so equal dishes accumulate in one stack.
+     */
     private fun canAccept(dish: Dish, bottles: Int): Boolean {
-        if (!inventory.getItem(WOK_OUTPUT_DISH_SLOT).isEmpty) return false
+        val result = DishItemFactory.create(dish)
+        // An empty result means the type doesn't map to a real item.
+        if (result.isEmpty) return false
+
+        val dishSlot = inventory.getItem(WOK_OUTPUT_DISH_SLOT)
+        if (!dishSlot.isEmpty) {
+            if (!ItemStack.isSameItemSameComponents(dishSlot, result)) return false
+            if (dishSlot.count + result.count > dishSlot.maxStackSize) return false
+        }
+
         if (bottles > 0) {
             val bottleSlot = inventory.getItem(WOK_OUTPUT_BOTTLE_SLOT)
             if (!bottleSlot.isEmpty) {
@@ -77,16 +90,23 @@ class WokBlockEntity(
                 if (bottleSlot.count + bottles > bottleSlot.maxStackSize) return false
             }
         }
-        // Building the dish proves the type maps to a real item.
-        return !DishItemFactory.create(dish).isEmpty
+        return true
     }
 
-    /** Consumes one of each input, places the dish and returns empty bottles for spent potions. */
+    /** Consumes one of each input, stacks the dish into the output and returns empty bottles. */
     private fun craft(dish: Dish, bottles: Int) {
         for (i in 0 until WOK_INPUT_SLOTS) {
             if (!inventory.getItem(i).isEmpty) inventory.removeItem(i, 1)
         }
-        inventory.setItem(WOK_OUTPUT_DISH_SLOT, DishItemFactory.create(dish))
+
+        val result = DishItemFactory.create(dish)
+        val dishSlot = inventory.getItem(WOK_OUTPUT_DISH_SLOT)
+        if (dishSlot.isEmpty) {
+            inventory.setItem(WOK_OUTPUT_DISH_SLOT, result)
+        } else {
+            dishSlot.grow(result.count)
+        }
+
         if (bottles > 0) {
             val bottleSlot = inventory.getItem(WOK_OUTPUT_BOTTLE_SLOT)
             if (bottleSlot.isEmpty) {
