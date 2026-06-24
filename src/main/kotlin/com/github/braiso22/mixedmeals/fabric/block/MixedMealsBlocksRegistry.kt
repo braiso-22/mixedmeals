@@ -4,7 +4,6 @@ import com.github.braiso22.mixedmeals.fabric.MOD_ID
 import com.github.braiso22.mixedmeals.fabric.block.custom.WokBlock
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.ModifyEntries
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
@@ -27,10 +26,8 @@ object MixedMealsBlocksRegistry {
     fun initialize(log: (String) -> Unit) {
         log("Loading mixed meals blocks")
         ItemGroupEvents.modifyEntriesEvent(FUNCTIONAL_BLOCKS)
-            .register {
-                ModifyEntries { itemGroup: FabricItemGroupEntries? ->
-                    itemGroup?.accept(WOK)
-                }
+            .register { itemGroup: FabricItemGroupEntries ->
+                itemGroup.accept(WOK)
             }
     }
 
