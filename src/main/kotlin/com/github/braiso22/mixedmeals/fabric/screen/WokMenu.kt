@@ -55,7 +55,7 @@ class WokMenu(
 
         // Output Slots (2 Slots) - Indices 9 and 10
         // Placed to the right of the grid
-        this.addSlot(FurnaceResultSlot(playerInventory.player, container, 9, 124, 35))
+        this.addSlot(FurnaceResultSlot(playerInventory.player, container, 9, 120, 35))
         this.addSlot(FurnaceResultSlot(playerInventory.player, container, 10, 142, 35))
 
         // --- Player Inventory ---
@@ -143,7 +143,7 @@ class WokMenu(
                         playerInventory,
                         column + row * 9 + 9,
                         8 + column * 18,
-                        80 + row * 18
+                        84 + row * 18
                     )
                 )
             }

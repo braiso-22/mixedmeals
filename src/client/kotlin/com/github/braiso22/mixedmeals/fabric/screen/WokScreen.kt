@@ -16,6 +16,9 @@ class WokScreen(
 
     private val texture = Identifier.fromNamespaceAndPath(MOD_ID, "textures/gui/wok/wok_gui.png")
 
+    // Actual pixel size of wok_gui.png; used to normalize UV coords when blitting.
+    private val textureSize = 256
+
     override fun init() {
         super.init()
         titleLabelX = (imageWidth - font.width(title)) / 2
@@ -31,7 +34,7 @@ class WokScreen(
             x, y,
             0f, 0f,
             imageWidth, imageHeight,
-            256, 256
+            textureSize, textureSize
         )
 
         renderProgressArrow(context, x, y)
@@ -45,7 +48,7 @@ class WokScreen(
                 x + 80, y + 35,
                 176, 0,
                 progressWidth.toFloat(), 17.toFloat(),
-                256.toFloat(), 256.toFloat()
+                textureSize.toFloat(), textureSize.toFloat()
             )
         }
     }
