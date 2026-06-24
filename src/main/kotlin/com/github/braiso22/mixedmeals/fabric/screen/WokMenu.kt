@@ -2,6 +2,7 @@ package com.github.braiso22.mixedmeals.fabric.screen
 
 import com.github.braiso22.mixedmeals.fabric.MOD_ID
 import net.minecraft.core.Registry
+import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.Identifier
 import net.minecraft.world.Container
@@ -22,6 +23,10 @@ const val WOK_INPUT_SLOTS = 9
 const val WOK_OUTPUT_DISH_SLOT = 9
 const val WOK_OUTPUT_BOTTLE_SLOT = 10
 const val PROGRESS_POSIBLE_STATUSES = 2
+
+/** The wok only accepts edible items (food) or potions as ingredients. */
+fun isWokIngredient(stack: ItemStack): Boolean =
+    stack.has(DataComponents.FOOD) || stack.has(DataComponents.POTION_CONTENTS)
 
 class WokMenu(
     syncId: Int,
@@ -46,12 +51,15 @@ class WokMenu(
         val slots = (0..8).map { i ->
             val row = i / 3 // División entera para obtener la fila (0, 1, 2)
             val col = i % 3 // Módulo para obtener la columna (0, 1, 2)
-            Slot(
+            object : Slot(
                 container,
                 i, // El índice es directo 'i', no hace falta 'col + row * 3'
                 inputStartX + col * 18,
                 inputStartY + row * 18
-            )
+            ) {
+                // El wok solo admite comida o pociones como ingredientes.
+                override fun  mayPlace(stack: ItemStack): Boolean = isWokIngredient(stack)
+            }
         }
         slots.forEach { this.addSlot(it) }
 
