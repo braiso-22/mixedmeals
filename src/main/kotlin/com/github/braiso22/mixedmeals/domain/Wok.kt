@@ -10,7 +10,7 @@ data class Wok(
     val outputBottles: OutPutBottles = OutPutBottles(0)
 ) {
     init {
-        require(ingredients.size < 9) {
+        require(ingredients.size <= 9) {
             "Wok can't handle more than 9 items"
         }
     }

@@ -1,9 +1,17 @@
 package com.github.braiso22.mixedmeals.fabric.entity.block_entity
 
+import com.github.braiso22.mixedmeals.domain.Dish
+import com.github.braiso22.mixedmeals.domain.IngredientTag
+import com.github.braiso22.mixedmeals.domain.Wok
 import com.github.braiso22.mixedmeals.fabric.entity.MixedMealsEntitiesRegistry.WOK_BLOCK_ENTITY
 import com.github.braiso22.mixedmeals.fabric.screen.PROGRESS_POSIBLE_STATUSES
+import com.github.braiso22.mixedmeals.fabric.screen.WOK_INPUT_SLOTS
+import com.github.braiso22.mixedmeals.fabric.screen.WOK_OUTPUT_BOTTLE_SLOT
+import com.github.braiso22.mixedmeals.fabric.screen.WOK_OUTPUT_DISH_SLOT
 import com.github.braiso22.mixedmeals.fabric.screen.WOK_SLOTS_NUMBER
 import com.github.braiso22.mixedmeals.fabric.screen.WokMenu
+import com.github.braiso22.mixedmeals.fabric.wok.DishItemFactory
+import com.github.braiso22.mixedmeals.fabric.wok.IngredientMapper
 import net.minecraft.core.BlockPos
 import net.minecraft.core.NonNullList
 import net.minecraft.network.chat.Component
@@ -15,6 +23,8 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
 import net.minecraft.world.inventory.SimpleContainerData
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.storage.ValueInput
@@ -55,5 +65,66 @@ class WokBlockEntity(
             list[i] = inventory.getItem(i)
         }
         ContainerHelper.saveAllItems(valueOutput, list)
+    }
+
+    /** Whether the resolved [dish] (and any returned bottles) fit into the output slots. */
+    private fun canAccept(dish: Dish, bottles: Int): Boolean {
+        if (!inventory.getItem(WOK_OUTPUT_DISH_SLOT).isEmpty) return false
+        if (bottles > 0) {
+            val bottleSlot = inventory.getItem(WOK_OUTPUT_BOTTLE_SLOT)
+            if (!bottleSlot.isEmpty) {
+                if (bottleSlot.item != Items.GLASS_BOTTLE) return false
+                if (bottleSlot.count + bottles > bottleSlot.maxStackSize) return false
+            }
+        }
+        // Building the dish proves the type maps to a real item.
+        return !DishItemFactory.create(dish).isEmpty
+    }
+
+    /** Consumes one of each input, places the dish and returns empty bottles for spent potions. */
+    private fun craft(dish: Dish, bottles: Int) {
+        for (i in 0 until WOK_INPUT_SLOTS) {
+            if (!inventory.getItem(i).isEmpty) inventory.removeItem(i, 1)
+        }
+        inventory.setItem(WOK_OUTPUT_DISH_SLOT, DishItemFactory.create(dish))
+        if (bottles > 0) {
+            val bottleSlot = inventory.getItem(WOK_OUTPUT_BOTTLE_SLOT)
+            if (bottleSlot.isEmpty) {
+                inventory.setItem(WOK_OUTPUT_BOTTLE_SLOT, ItemStack(Items.GLASS_BOTTLE, bottles))
+            } else {
+                bottleSlot.grow(bottles)
+            }
+        }
+    }
+
+    companion object {
+        /** Ticks the cooking progress until the dish is ready, then crafts it. */
+        const val COOK_TIME = 200
+
+        fun tick(level: Level, pos: BlockPos, state: BlockState, entity: WokBlockEntity) {
+            if (level.isClientSide) return
+
+            val ingredients = (0 until WOK_INPUT_SLOTS)
+                .mapNotNull { IngredientMapper.toIngredient(entity.inventory.getItem(it)) }
+            val dish = if (ingredients.isEmpty()) null
+            else runCatching { Wok(ingredients).resolveDish() }.getOrNull()
+            val bottles = ingredients.count { it.containsTag(IngredientTag.POTION) }
+
+            if (dish != null && entity.canAccept(dish, bottles)) {
+                entity.data.set(1, COOK_TIME)
+                val progress = entity.data.get(0) + 1
+                if (progress >= COOK_TIME) {
+                    entity.craft(dish, bottles)
+                    entity.data.set(0, 0)
+                } else {
+                    entity.data.set(0, progress)
+                }
+                entity.setChanged()
+            } else if (entity.data.get(0) != 0 || entity.data.get(1) != 0) {
+                entity.data.set(0, 0)
+                entity.data.set(1, 0)
+                entity.setChanged()
+            }
+        }
     }
 }

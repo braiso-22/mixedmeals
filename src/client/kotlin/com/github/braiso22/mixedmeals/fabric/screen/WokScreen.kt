@@ -41,15 +41,26 @@ class WokScreen(
     }
 
     private fun renderProgressArrow(context: GuiGraphicsExtractor, x: Int, y: Int) {
-        if (menu.progress > 0) {
-            val progressWidth = menu.getScaledProgress(24)
-            context.blit(
-                texture,
-                x + 80, y + 35,
-                176, 0,
-                progressWidth.toFloat(), 17.toFloat(),
-                textureSize.toFloat(), textureSize.toFloat()
-            )
-        }
+        if (menu.progress <= 0) return
+        val progressWidth = menu.getScaledProgress(ARROW_WIDTH)
+        context.blit(
+            RenderPipelines.GUI_TEXTURED,
+            texture,
+            x + ARROW_X, y + ARROW_Y,           // aligned with the empty arrow on the panel
+            ARROW_U.toFloat(), ARROW_V.toFloat(), // source: filled-arrow sprite (off-panel)
+            progressWidth, ARROW_HEIGHT,
+            textureSize, textureSize
+        )
+    }
+
+    private companion object {
+        // Empty arrow position on the panel (matches wok_gui.png).
+        const val ARROW_X = 91
+        const val ARROW_Y = 36
+        const val ARROW_WIDTH = 22
+        const val ARROW_HEIGHT = 15
+        // Filled-arrow sprite location inside the texture (outside the visible panel).
+        const val ARROW_U = 176
+        const val ARROW_V = 36
     }
 }

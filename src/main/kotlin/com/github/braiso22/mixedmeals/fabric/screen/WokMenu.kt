@@ -18,6 +18,9 @@ import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.ItemStack
 
 const val WOK_SLOTS_NUMBER = 11
+const val WOK_INPUT_SLOTS = 9
+const val WOK_OUTPUT_DISH_SLOT = 9
+const val WOK_OUTPUT_BOTTLE_SLOT = 10
 const val PROGRESS_POSIBLE_STATUSES = 2
 
 class WokMenu(
