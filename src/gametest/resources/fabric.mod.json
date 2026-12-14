@@ -7,6 +7,9 @@
   "entrypoints": {
     "fabric-gametest": [
       "mixedmeals.gametest.WokGameTests"
+    ],
+    "fabric-client-gametest": [
+      "mixedmeals.gametest.WokClientGameTests"
     ]
   },
   "depends": {
