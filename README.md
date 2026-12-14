@@ -39,6 +39,8 @@ Right-click the placed Wok to open it. The 3×3 grid only accepts **food or poti
 
 The arrow fills up over ~10 seconds. When it finishes, the meal appears in the output slot, and any empty bottles appear in the second output slot.
 
+![Cooking bread, carrots and steak in the Wok](docs/media/1-cocinar.gif)
+
 ### 4. Eat well
 
 Take your dish. If you cook the same recipe again, identical meals **stack together** in the output.
@@ -54,7 +56,11 @@ When you cook potions together, **their durations add up** into a single meal.
 2. Add several **Night Vision** potions.
 3. Cook.
 
+![Six Night Vision potions and a bread cooked into one 48-minute meal](docs/media/2-sumar-efectos.gif)
+
 The resulting meal grants **Night Vision for the sum of every potion's duration**. Eight 8-minute potions → roughly an hour of Night Vision in a single, stackable bite — and you get 8 empty bottles back.
+
+![Eating the meal at night gives Night Vision](docs/media/3-comer.gif)
 
 > ⚠️ All effects must be the **same type**. Mixing, say, Night Vision + Strength produces **Garbage**. Cook one effect at a time.
 

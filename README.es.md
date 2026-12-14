@@ -39,6 +39,8 @@ Haz clic derecho sobre el Wok colocado para abrirlo. La cuadrícula 3×3 solo ad
 
 La flecha se va llenando durante ~10 segundos. Al terminar, el plato aparece en la casilla de salida, y las botellas vacías aparecen en la segunda casilla de salida.
 
+![Cocinando pan, zanahorias y filete en el Wok](docs/media/1-cocinar.gif)
+
 ### 4. A comer
 
 Coge tu plato. Si cocinas la misma receta otra vez, los platos idénticos se **apilan** en la salida.
@@ -54,7 +56,11 @@ Cuando cocinas pociones juntas, **sus duraciones se suman** en un único plato.
 2. Añade varias pociones de **Visión Nocturna**.
 3. Cocina.
 
+![Seis pociones de Visión Nocturna y un pan, cocinados en un plato de 48 minutos](docs/media/2-sumar-efectos.gif)
+
 El plato resultante da **Visión Nocturna durante la suma de la duración de todas las pociones**. Ocho pociones de 8 minutos → aproximadamente una hora de Visión Nocturna en un solo bocado apilable — y recuperas 8 botellas vacías.
+
+![Comer el plato de noche da Visión Nocturna](docs/media/3-comer.gif)
 
 > ⚠️ Todos los efectos deben ser del **mismo tipo**. Mezclar, por ejemplo, Visión Nocturna + Fuerza produce **Basura**. Cocina un efecto cada vez.
 

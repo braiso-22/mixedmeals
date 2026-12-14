@@ -82,3 +82,7 @@ add up. Idea: `docs/idea.md`; requirements and decisions: `docs/requisitos/`.
 - Recipes and translations come from Fabric datagen (`mixedmeals.datagen`, Fabric only); after
   changing them run `runDatagen` for every version and commit `src/generated/`.
 - Game tests: `src/gametest/kotlin/mixedmeals/gametest/WokGameTests.kt`.
+- Client game tests: `WokClientGameTests.kt`. Fabric's test input clicks without modifiers, so
+  shift-clicks go through `shiftClick()` (`ClientCompat.kt`), not a held Shift key.
+- `scripts/record-videos.sh` records the clips of `WokVideos.kt` into `videos/` (ignored) and the
+  GIFs of the README into `docs/media/`; `docs/media/gallery.tsv` lists the Modrinth gallery.
