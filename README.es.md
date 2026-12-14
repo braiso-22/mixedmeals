@@ -1,10 +1,10 @@
-# MixedMeals
+# Mixed Meals
 
 [English](README.md) · 🌐 **Español**
 
 **Cocina comida y pociones de vanilla juntas en un Wok para crear platos personalizados y apilables — y combina los efectos de las pociones para que sus duraciones se sumen.**
 
-¿Alguna vez quisiste que tu Visión Nocturna durase **1 hora en vez de 3 minutos**? MixedMeals te deja echar varias pociones de Visión Nocturna (más algo de comida) a un Wok y llevarte un único plato apilable que da Visión Nocturna durante la duración *combinada*. Se acabó hacer malabares con un montón de pociones cortas.
+¿Alguna vez quisiste que tu Visión Nocturna durase **1 hora en vez de 3 minutos**? Mixed Meals te deja echar varias pociones de Visión Nocturna (más algo de comida) a un Wok y llevarte un único plato apilable que da Visión Nocturna durante la duración *combinada*. Se acabó hacer malabares con un montón de pociones cortas.
 
 ---
 
@@ -78,53 +78,32 @@ Sale **Basura** cuando la mezcla no tiene sentido:
 - Combinaste efectos de poción **distintos**, o
 - Usaste **solo pociones** sin comida real.
 
-La **nutrición y la saturación** de un plato son la suma de todos sus ingredientes, así que ingredientes más contundentes dan platos más saciantes. Las categorías de comida usan los tags comunes estándar de Fabric, así que la comida de otros mods bien etiquetada también funciona.
+La **nutrición y la saturación** de un plato son la suma de todos sus ingredientes, así que ingredientes más contundentes dan platos más saciantes. Las categorías de comida usan los tags comunes `c:`, que comparten Fabric y NeoForge, así que la comida de otros mods bien etiquetada también funciona.
 
 ---
 
 ## Requisitos
 
-- Minecraft **26.2**
-- [Fabric Loader](https://fabricmc.net/) **0.19.3+**
-- [Fabric API](https://modrinth.com/mod/fabric-api)
-- [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin)
+Minecraft **26.3** o **26.4**, con cualquiera de los dos loaders:
+
+- **Fabric**: [Fabric Loader](https://fabricmc.net/) 0.20.1+, [Fabric API](https://modrinth.com/mod/fabric-api) y [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin).
+- **NeoForge**: [NeoForge](https://neoforged.net/) y [Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge).
 
 ## Instalación
 
-1. Instala Fabric Loader para Minecraft 26.2.
-2. Pon **MixedMeals**, **Fabric API** y **Fabric Language Kotlin** en tu carpeta `mods/`.
-3. Inicia el juego.
+1. Instala Fabric Loader o NeoForge para tu versión de Minecraft.
+2. Pon **Mixed Meals** y sus requisitos de arriba en tu carpeta `mods/`.
+3. Lanza el juego.
 
 ---
 
-## Compilar desde el código fuente
+## Desarrollo
 
-```bash
-./gradlew build
-```
+El desarrollo está documentado en inglés en el [README](README.md#development); los requisitos
+y decisiones, en español en [`docs/`](docs/requisitos/README.md).
 
-El jar generado aparece en `build/libs/`. El proyecto usa Java 25 (requerido por Minecraft 26.2); Gradle se encarga de provisionar un toolchain compatible. Para lanzar un cliente de desarrollo:
-
-```bash
-./gradlew runClient
-```
-
----
-
-## Para desarrolladores — ¡se aceptan contribuciones! 🤝
-
-**¡Las PRs están abiertas y son muy bienvenidas!** Ya sea un arreglo de bug, un plato nuevo, mejores texturas, traducciones o un ajuste de balance — siéntete libre de abrir una Pull Request.
-
-Algunas pistas para empezar:
-
-- Las reglas de cocina viven en la **capa de dominio** (`src/main/kotlin/.../domain/`) y son Kotlin puro, sin framework y con tests unitarios — empieza ahí para entender o cambiar cómo se resuelven los platos y los efectos.
-- El pegamento con Minecraft (bloque, block entity, menú, fábrica de items) está en `src/main/kotlin/.../fabric/`.
-- Ejecuta los tests con `./gradlew test`, y prueba los cambios en el juego con `./gradlew runClient`.
-- Las decisiones de diseño están documentadas como ADRs en [`docs/adr/`](docs/adr).
-
-Si tienes dudas sobre una idea, abre un issue primero y lo hablamos. Nuevos tags de ingredientes, tipos de plato y reglas de combinación de efectos son todos bienvenidos.
-
----
+**¡Se aceptan PRs!** Arreglos, platos nuevos, texturas, traducciones o ajustes de balance. Si no
+tienes clara una idea, abre antes un issue.
 
 ## Licencia
 

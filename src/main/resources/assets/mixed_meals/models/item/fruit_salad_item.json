@@ -1,0 +1,6 @@
+{
+    "parent": "minecraft:item/generated",
+    "textures": {
+        "layer0": "mixed_meals:item/fruit_salad_item"
+    }
+}

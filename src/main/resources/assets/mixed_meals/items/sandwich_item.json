@@ -1,0 +1,6 @@
+{
+    "model": {
+        "type": "minecraft:model",
+        "model": "mixed_meals:item/sandwich_item"
+    }
+}

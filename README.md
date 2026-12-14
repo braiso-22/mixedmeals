@@ -1,10 +1,10 @@
-# MixedMeals
+# Mixed Meals
 
 🌐 **English** · [Español](README.es.md)
 
 **Cook vanilla food and potions together in a Wok to craft custom, stackable meals — and combine potion effects so their durations add up.**
 
-Ever wished your Night Vision lasted **1 hour instead of 3 minutes**? MixedMeals lets you throw several Night Vision potions (plus a bit of food) into a Wok and walk away with a single, stackable meal that grants Night Vision for the *combined* duration. No more juggling a stack of short potions.
+Ever wished your Night Vision lasted **1 hour instead of 3 minutes**? Mixed Meals lets you throw several Night Vision potions (plus a bit of food) into a Wok and walk away with a single, stackable meal that grants Night Vision for the *combined* duration. No more juggling a stack of short potions.
 
 ---
 
@@ -78,53 +78,77 @@ The dish type is decided by the food you put in (the first match wins):
 - You combined **different** potion effects, or
 - You used **only potions** with no real food.
 
-A dish's **nutrition and saturation** are the sum of all its ingredients, so heartier ingredients make more filling meals. Food categories use the standard Fabric common tags, so modded foods that are tagged correctly work too.
+A dish's **nutrition and saturation** are the sum of all its ingredients, so heartier ingredients make more filling meals. Food categories use the common `c:` tags shared by Fabric and NeoForge, so modded foods that are tagged correctly work too.
 
 ---
 
 ## Requirements
 
-- Minecraft **26.2**
-- [Fabric Loader](https://fabricmc.net/) **0.19.3+**
-- [Fabric API](https://modrinth.com/mod/fabric-api)
-- [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin)
+Minecraft **26.3** or **26.4**, with either loader:
+
+- **Fabric**: [Fabric Loader](https://fabricmc.net/) 0.20.1+, [Fabric API](https://modrinth.com/mod/fabric-api) and [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin).
+- **NeoForge**: [NeoForge](https://neoforged.net/) and [Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge).
 
 ## Installation
 
-1. Install Fabric Loader for Minecraft 26.2.
-2. Drop **MixedMeals**, **Fabric API** and **Fabric Language Kotlin** into your `mods/` folder.
+1. Install Fabric Loader or NeoForge for your Minecraft version.
+2. Drop **Mixed Meals** and its requirements above into your `mods/` folder.
 3. Launch the game.
 
 ---
 
-## Building from source
+## Development
 
-```bash
-./gradlew build
+Written in Kotlin, from the template
+[minecraft-mod-template](https://github.com/braiso-22/minecraft-mod-template). Built with
+[Stonecutter](https://stonecutter.kikugie.dev/): one `src/` for every Minecraft version and
+loader, with `versions/{minecraft}-{loader}` subprojects. Needs JDK 25 (Gradle downloads it
+if missing).
+
+| Minecraft | Fabric | NeoForge |
+|---|---|---|
+| 26.3 | yes | yes |
+| 26.4 | yes | yes |
+
+```sh
+./gradlew build                          # every version and loader
+./gradlew :26.3-fabric:test              # unit tests (Fabric only)
+./gradlew :26.3-fabric:runGameTest       # end-to-end game tests in a server (Fabric only)
+./gradlew :26.3-fabric:runDatagen        # recipes and translations into src/generated/26.3/
+./gradlew :26.3-fabric:runClient         # play in dev (also :26.3-neoforge:runClient, ...)
+./gradlew buildAndCollect                # jars into build/libs/<mod version>/
+./gradlew "Set active project to 26.3-neoforge"   # switch the code the IDE sees
+./gradlew "Reset active project"         # run before committing
+scripts/sync-template.sh                 # bring the template's shared files into this mod
 ```
 
-The built jar lands in `build/libs/`. The project targets Java 25 (required by Minecraft 26.2); Gradle will provision a matching toolchain. To launch a dev client:
+Versions of Minecraft, loaders and dependencies live in `stonecutter.properties.toml`.
 
-```bash
-./gradlew runClient
-```
+- The cooking rules live in the **domain** (`src/main/kotlin/mixedmeals/domain/`): plain Kotlin
+  with no Minecraft, covered by unit tests. Start there to understand or change how dishes and
+  effects are resolved.
+- The Minecraft side (block, block entity, menu, screen, dish items) lives in
+  `src/main/kotlin/mixedmeals/wok/`; registration in `ModContent`, called by each loader.
 
----
+**PRs are open and very welcome!** Whether it's a bug fix, a new dish, better textures,
+translations, or a balance tweak. If you're unsure about an idea, open an issue first.
 
-## For developers — contributions welcome 🤝
+### Releasing
 
-**PRs are open and very welcome!** Whether it's a bug fix, a new dish, better textures, translations, or a balance tweak — feel free to open a Pull Request.
+Pushing to `main` builds and tests the mod. When `mod.version` in
+`stonecutter.properties.toml` has no `v<version>` tag yet and `publish.modrinth_id` is set, the
+[release workflow](.github/workflows/build.yml) publishes the Fabric and NeoForge jars to
+Modrinth, updates the Modrinth description from this README (everything above «Development») and
+creates the tag and a GitHub release. So, to release:
 
-A few pointers to get going:
+1. Add a `## <version>` section at the top of [CHANGELOG.md](CHANGELOG.md).
+2. Bump `mod.version`.
+3. Push to `main`.
 
-- The cooking rules live in the **domain layer** (`src/main/kotlin/.../domain/`) and are plain, framework-free Kotlin with unit tests — start there to understand or change how dishes and effects are resolved.
-- The Minecraft glue (block, block entity, menu, item factory) lives under `src/main/kotlin/.../fabric/`.
-- Run the tests with `./gradlew test`, and try changes in-game with `./gradlew runClient`.
-- Design decisions are documented as ADRs in [`docs/adr/`](docs/adr).
+## Docs
 
-If you're unsure about an idea, open an issue first and let's talk it through. New ingredient tags, dish types, and effect-combining rules are all fair game.
-
----
+- [Idea](docs/idea.md) (in Spanish).
+- [Requirements](docs/requisitos/README.md) (in Spanish), one file per topic.
 
 ## License
 

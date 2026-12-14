@@ -1,0 +1,24 @@
+license = "CC0-1.0"
+
+modLoader = "kotlinforforge"
+loaderVersion = "[${kff},)"
+
+[[mods]]
+modId = "${id}"
+displayName = "${name}"
+version = "${version}"
+description = "This is a mod that takes vanilla food and potions and mixes them so you can have better food sources with potion effects and remain stackable"
+authors = "braiso-22 <braisfv22@gmail.com>"
+iconFile = "assets/${id}/icon.png"
+displayURL = "https://github.com/braiso-22/mixedmeals"
+issueTrackerUrl = "https://github.com/braiso-22/mixedmeals/issues"
+
+[[mixins]]
+config = "mixed_meals.mixins.json"
+
+[[dependencies.${id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft}"
+ordering = "NONE"
+side = "BOTH"
