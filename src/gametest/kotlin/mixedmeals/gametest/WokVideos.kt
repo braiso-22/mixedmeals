@@ -53,8 +53,8 @@ class WokVideos(private val context: ClientGameTestContext, private val framesDi
     }
 
     /**
-     * The picture for the mod's icon (scripts/make-icon.sh): the wok on a grass block, seen from a
-     * corner, floating high so nothing else is drawn behind it, saved as [file].
+     * The picture for the mod's icon (scripts/make-icon.sh): the wok on a field of grass, seen
+     * from a corner, high above the world so nothing else shows, saved as [file].
      */
     fun iconPhoto(file: Path) {
         context.runOnClient<RuntimeException> { mc ->
@@ -72,10 +72,11 @@ class WokVideos(private val context: ClientGameTestContext, private val framesDi
                 listOf("time set noon", "weather clear", "difficulty peaceful", "gamemode spectator @a").forEach(server::runCommand)
                 val ground = server.computeOnServer<net.minecraft.core.BlockPos, RuntimeException> { s ->
                     val p = s.player().blockPosition().atY(250)
-                    s.overworld().setBlockAndUpdate(p, net.minecraft.world.level.block.Blocks.GRASS_BLOCK.defaultBlockState())
                     s.overworld().setBlockAndUpdate(p.above(), ModContent.WOK.defaultBlockState())
                     p
                 }
+                // Grass all around, as far as the picture reaches
+                server.runCommand("fill ${ground.x - 20} ${ground.y} ${ground.z - 20} ${ground.x + 20} ${ground.y} ${ground.z + 20} minecraft:grass_block")
                 // From the south-east corner, 30° down, aiming a bit above the wok so it sits low
                 // in the picture and the name fits above it.
                 val aim = doubleArrayOf(ground.x + 0.5, ground.y + 1.6, ground.z + 0.5)
