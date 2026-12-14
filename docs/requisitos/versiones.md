@@ -26,6 +26,10 @@
 - 2026-12-14: se quitan los mixins de ejemplo de la plantilla de Fabric (`ExampleMixin`,
   `ExampleClientMixin`), que no hacían nada.
 
+- 2026-12-14: proyecto de **Modrinth** creado (`mixed-meals`, ID `308PUTQ9`): categorías comida y
+  utilidad (y mecánicas de juego), licencia CC0-1.0, enlaces a GitHub, el icono del mod y el
+  README hasta «Development» como descripción.
+
 ## Abierto
 
-- Crear el proyecto en **Modrinth** y publicar la `0.2.0`.
+- Añadir el secret `MODRINTH_TOKEN` al repo para que la CI publique la `0.2.0`.
