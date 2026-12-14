@@ -84,7 +84,7 @@ La **nutrición y la saturación** de un plato son la suma de todos sus ingredie
 
 ## Requisitos
 
-Minecraft **26.3** o **26.4**, con cualquiera de los dos loaders:
+Minecraft **26.1** a **26.4**, con cualquiera de los dos loaders:
 
 - **Fabric**: [Fabric Loader](https://fabricmc.net/) 0.20.1+, [Fabric API](https://modrinth.com/mod/fabric-api) y [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin).
 - **NeoForge**: [NeoForge](https://neoforged.net/) y [Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge).

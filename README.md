@@ -84,7 +84,7 @@ A dish's **nutrition and saturation** are the sum of all its ingredients, so hea
 
 ## Requirements
 
-Minecraft **26.3** or **26.4**, with either loader:
+Minecraft **26.1** to **26.4**, with either loader:
 
 - **Fabric**: [Fabric Loader](https://fabricmc.net/) 0.20.1+, [Fabric API](https://modrinth.com/mod/fabric-api) and [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin).
 - **NeoForge**: [NeoForge](https://neoforged.net/) and [Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge).
@@ -107,6 +107,8 @@ if missing).
 
 | Minecraft | Fabric | NeoForge |
 |---|---|---|
+| 26.1 | yes | yes |
+| 26.2 | yes | yes |
 | 26.3 | yes | yes |
 | 26.4 | yes | yes |
 

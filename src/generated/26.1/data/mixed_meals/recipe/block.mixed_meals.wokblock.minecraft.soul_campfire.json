@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": "minecraft:cauldron",
+    "f": "minecraft:soul_campfire",
+    "i": "minecraft:iron_chain"
+  },
+  "pattern": [
+    " c ",
+    "i i",
+    " f "
+  ],
+  "result": {
+    "id": "mixed_meals:wok"
+  }
+}

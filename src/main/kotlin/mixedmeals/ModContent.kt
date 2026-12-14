@@ -5,6 +5,9 @@ import mixedmeals.domain.items.WokItems
 import mixedmeals.wok.WokBlock
 import mixedmeals.wok.WokBlockEntity
 import mixedmeals.wok.WokMenu
+//? if fabric && <26.2 {
+/*import net.fabricmc.fabric.api.`object`.builder.v1.block.entity.FabricBlockEntityTypeBuilder
+*///?}
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.Identifier
 import net.minecraft.resources.ResourceKey
@@ -81,7 +84,12 @@ object ModContent {
     }
 
     fun registerBlockEntities(register: (Identifier, BlockEntityType<*>) -> Unit) {
+        // Before 26.2 the constructor is private in vanilla (NeoForge opens it, Fabric API has a builder)
+        //? if fabric && <26.2 {
+        /*WOK_BLOCK_ENTITY = FabricBlockEntityTypeBuilder.create(::WokBlockEntity, WOK).build()
+        *///?} else {
         WOK_BLOCK_ENTITY = BlockEntityType(::WokBlockEntity, setOf(WOK))
+        //?}
         register(WOK_ID, WOK_BLOCK_ENTITY)
     }
 
