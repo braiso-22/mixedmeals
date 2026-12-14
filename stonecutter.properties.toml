@@ -9,7 +9,7 @@ mod.package = "mixedmeals"
 # The version the IDE sees and the one committed (`./gradlew "Reset active project"`)
 mod.vcs_version = "26.3-fabric"
 # Modrinth project ID (Settings > General on Modrinth). Empty: nothing is published.
-publish.modrinth_id = ""
+publish.modrinth_id = "308PUTQ9"
 
 # Kotlin runtimes provided by mods the player installs.
 # The Kotlin plugin in settings.gradle.kts must not be newer than the Kotlin these ship.
@@ -22,7 +22,33 @@ loomx.loom_version = "1.19-SNAPSHOT"
 # One build per Minecraft drop: patches of a drop share the API, so `mod.mc_compat` covers them
 # all and `mod.mc_build` picks the release to build against.
 
-# 26.1 and 26.2 come next (docs/requisitos/versiones.md).
+["26.1"]
+# Releases marked compatible on Modrinth
+mod.mc_releases = ["26.1", "26.1.1", "26.1.2"]
+
+[fabric."26.1"]
+mod.mc_build = "26.1.2"
+# Compatibility range in fabric.mod.json / neoforge.mods.toml
+mod.mc_compat = "~26.1"
+deps.fabric_api = "0.155.5+26.1.2"
+
+[neoforge."26.1"]
+mod.mc_build = "26.1.2"
+mod.mc_compat = "[26.1, 26.2)"
+deps.neo_loader = "26.1.2.130"
+
+
+["26.2"]
+mod.mc_releases = ["26.2"]
+
+[fabric."26.2"]
+mod.mc_compat = "~26.2"
+deps.fabric_api = "0.161.2+26.2"
+
+[neoforge."26.2"]
+mod.mc_compat = "[26.2, 26.3)"
+deps.neo_loader = "26.2.0.95"
+
 
 ["26.3"]
 mod.mc_releases = ["26.3"]

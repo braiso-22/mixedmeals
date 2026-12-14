@@ -3,7 +3,7 @@
 ## 0.2.0
 
 - **NeoForge** support, besides Fabric.
-- **Minecraft 26.3 and 26.4** (0.1.0 was for 26.2).
+- **Minecraft 26.1, 26.2, 26.3 and 26.4** (0.1.0 was for 26.2 only).
 - Renamed to **Mixed Meals**, mod id `mixed_meals`: worlds with 0.1.0 items lose them.
 - Food categories come from the common `c:` tags on both loaders.
 - Same cooking rules as 0.1.0, now covered by end-to-end game tests.

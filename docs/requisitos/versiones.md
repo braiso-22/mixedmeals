@@ -19,10 +19,17 @@
 - 2026-12-14: las categorías de comida salen de los tags comunes `c:` (`c:foods/bread`,
   `raw_meat`, `cooked_meat`, `vegetable`, `fruit`, `berry`), que llenan Fabric API y NeoForge;
   antes se usaban los `ConventionalItemTags` de Fabric API.
+- 2026-12-14: también **26.2 y 26.1**, en la misma `0.2.0`. En 26.1 el constructor de
+  `BlockEntityType` aún es privado: en Fabric se usa `FabricBlockEntityTypeBuilder` (NeoForge lo
+  abre). Lo generado por el datagen cambia de formato entre drops (`recipe` → `recipes` en los
+  logros de 26.3, `category` en las recetas de 26.1), por eso se genera para cada uno.
 - 2026-12-14: se quitan los mixins de ejemplo de la plantilla de Fabric (`ExampleMixin`,
   `ExampleClientMixin`), que no hacían nada.
 
+- 2026-12-14: proyecto de **Modrinth** creado (`mixed-meals`, ID `308PUTQ9`): categorías comida y
+  utilidad (y mecánicas de juego), licencia CC0-1.0, enlaces a GitHub, el icono del mod y el
+  README hasta «Development» como descripción.
+
 ## Abierto
 
-- Añadir **26.2 y 26.1** (siguiente paso).
-- Crear el proyecto en **Modrinth** y publicar la `0.2.0`.
+- Añadir el secret `MODRINTH_TOKEN` al repo para que la CI publique la `0.2.0`.
