@@ -86,3 +86,4 @@ add up. Idea: `docs/idea.md`; requirements and decisions: `docs/requisitos/`.
   shift-clicks go through `shiftClick()` (`ClientCompat.kt`), not a held Shift key.
 - `scripts/record-videos.sh` records the clips of `WokVideos.kt` into `videos/` (ignored) and the
   GIFs of the README into `docs/media/`; `docs/media/gallery.tsv` lists the Modrinth gallery.
+- `scripts/make-icon.sh` remakes the icon: a photo of the wok from the client plus the name.

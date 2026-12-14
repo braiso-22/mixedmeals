@@ -52,6 +52,45 @@ class WokVideos(private val context: ClientGameTestContext, private val framesDi
             }
     }
 
+    /**
+     * The picture for the mod's icon (scripts/make-icon.sh): the wok on a grass block, seen from a
+     * corner, floating high so nothing else is drawn behind it, saved as [file].
+     */
+    fun iconPhoto(file: Path) {
+        context.runOnClient<RuntimeException> { mc ->
+            mc.window.setWindowed(1280, 720)
+            mc.options.chatVisibility().set(ChatVisiblity.HIDDEN)
+            mc.options.fov().set(30)
+            mc.options.renderDistance().set(2)
+            mc.options.cloudStatus().set(net.minecraft.client.CloudStatus.OFF)
+        }
+        context.worldBuilder()
+            .setUseConsistentSettings(false)
+            .adjustSettings { it.seed = "mixed meals" }
+            .create().use { world ->
+                val server = world.server
+                listOf("time set noon", "weather clear", "difficulty peaceful", "gamemode spectator @a").forEach(server::runCommand)
+                val ground = server.computeOnServer<net.minecraft.core.BlockPos, RuntimeException> { s ->
+                    val p = s.player().blockPosition().atY(250)
+                    s.overworld().setBlockAndUpdate(p, net.minecraft.world.level.block.Blocks.GRASS_BLOCK.defaultBlockState())
+                    s.overworld().setBlockAndUpdate(p.above(), ModContent.WOK.defaultBlockState())
+                    p
+                }
+                // From the south-east corner, 30° down, aiming a bit above the wok so it sits low
+                // in the picture and the name fits above it.
+                val aim = doubleArrayOf(ground.x + 0.5, ground.y + 1.6, ground.z + 0.5)
+                val distance = 6.0
+                val (dx, dy, dz) = Triple(0.612 * distance, 0.5 * distance, 0.612 * distance)
+                server.runCommand("tp @a ${aim[0] + dx} ${aim[1] + dy - 1.62} ${aim[2] + dz} 135 30")
+                input.pressKey { it.keyToggleGui } // F1: no hotbar nor hand
+                context.waitTicks(60)
+                context.takeScreenshot(
+                    TestScreenshotOptions.of(file.fileName.toString().removeSuffix(".png"))
+                        .disableCounterPrefix().withDestinationDir(file.parent),
+                )
+            }
+    }
+
     // Clips
 
     /** Food into the grid, the arrow fills, the dish comes out with its ingredients listed. */

@@ -17,6 +17,11 @@ import java.nio.file.Path
 class WokClientGameTests : FabricClientGameTest {
     override fun runTest(context: ClientGameTestContext) {
         // scripts/record-videos.sh sets this to record the videos instead of testing.
+        // scripts/make-icon.sh sets this to take the icon's picture.
+        System.getenv("MIXED_MEALS_ICON")?.let { file ->
+            WokVideos(context, Path.of(file).parent).iconPhoto(Path.of(file))
+            return
+        }
         System.getenv("MIXED_MEALS_VIDEOS")?.let { dir ->
             WokVideos(context, Path.of(dir)).recordAll()
             return
