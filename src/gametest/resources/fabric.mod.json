@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "mixed_meals_gametest",
+  "version": "1.0.0",
+  "name": "Mixed Meals game tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "mixedmeals.gametest.WokGameTests"
+    ]
+  },
+  "depends": {
+    "mixed_meals": "*"
+  }
+}

@@ -1,43 +1,19 @@
-# gradle
-
 .gradle/
 build/
-out/
-classes/
-
-# eclipse
-
-*.launch
-
-# idea
-
+run/
 .idea/
 *.iml
-*.ipr
-*.iws
-
-# vscode
-
-.settings/
-.vscode/
-bin/
-.classpath
-.project
-
-# macos
-
-*.DS_Store
-
-# fabric
-
-run/
+out/
+.DS_Store
 .fabric/
+.kotlin/
+logs/
 
-# java
+# Recorded by scripts/record-videos.sh
+videos/
 
-hs_err_*.log
-replay_*.log
-*.hprof
-*.jfr
+# Local secrets (Modrinth token)
+.config/
 
-src/main/generated/.cache
+# Cache of Fabric data generation (the generated files are committed)
+src/generated/*/.cache/

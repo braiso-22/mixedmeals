@@ -1,51 +1,53 @@
 {
   "schemaVersion": 1,
-  "id": "mixedmeals",
+  "id": "${id}",
   "version": "${version}",
-  "name": "MixedMeals",
+  "name": "${name}",
   "description": "This is a mod that takes vanilla food and potions and mixes them so you can have better food sources with potion effects and remain stackable",
   "authors": [
-    "braiso_22"
+    {
+      "name": "braiso-22",
+      "contact": {
+        "email": "braisfv22@gmail.com"
+      }
+    }
   ],
+  "license": "CC0-1.0",
+  "icon": "assets/${id}/icon.png",
   "contact": {
     "homepage": "https://github.com/braiso-22/mixedmeals",
-    "sources": "https://github.com/braiso-22/mixedmeals"
+    "sources": "https://github.com/braiso-22/mixedmeals",
+    "issues": "https://github.com/braiso-22/mixedmeals/issues"
   },
-  "license": "CC0-1.0",
-  "icon": "assets/mixedmeals/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
       {
-        "value": "com.github.braiso22.mixedmeals.fabric.MixedMealsEntryPoint",
-        "adapter": "kotlin"
+        "adapter": "kotlin",
+        "value": "mixedmeals.MixedMealsFabric"
       }
     ],
     "client": [
       {
-        "value": "com.github.braiso22.mixedmeals.MixedMealsClient",
-        "adapter": "kotlin"
+        "adapter": "kotlin",
+        "value": "mixedmeals.MixedMealsFabricClient"
       }
     ],
     "fabric-datagen": [
       {
-        "value": "com.github.braiso22.mixedmeals.MixedMealsDataGenerator",
-        "adapter": "kotlin"
+        "adapter": "kotlin",
+        "value": "mixedmeals.datagen.MixedMealsDataGenerator"
       }
     ]
   },
   "mixins": [
-    "mixedmeals.mixins.json",
-    {
-      "config": "mixedmeals.client.mixins.json",
-      "environment": "client"
-    }
+    "mixed_meals.mixins.json"
   ],
+  "accessWidener": "mixed_meals.ct",
   "depends": {
-    "fabricloader": ">=0.19.3",
-    "minecraft": "~26.2",
-    "java": ">=25",
+    "fabricloader": ">=${loader}",
+    "fabric-language-kotlin": ">=${flk}",
     "fabric-api": "*",
-    "fabric-language-kotlin": "*"
+    "minecraft": "${minecraft}"
   }
 }
